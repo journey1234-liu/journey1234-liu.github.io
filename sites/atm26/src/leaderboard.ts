@@ -501,6 +501,23 @@ const TEAM_COLUMN_HEADERS: Record<string, string> = {
 const DEFAULT_TEAM_HEADER = "Team";
 
 /**
+ * Method line under the team name, or an empty string when this board has no
+ * method names. A team that is absent from the map gets no line at all — only a
+ * mapped `null` means "seeded entry, no report", so a renamed team can never be
+ * mislabelled as seeded.
+ */
+function methodLineFor(
+  methods: Record<string, string | null> | undefined,
+  team: string,
+): string {
+  if (methods === undefined || !Object.hasOwn(methods, team)) return "";
+  const method = methods[team];
+  return `<span class="lb-method${method ? "" : " lb-method-none"}">${escapeHtml(
+    method ?? FINAL_TEST_METHOD_SEEDED,
+  )}</span>`;
+}
+
+/**
  * One page of a track's board. Exported for tests; `page.index` is clamped to
  * the available pages, and the columns follow the phase (see above).
  */
@@ -548,18 +565,10 @@ export function renderBoard(
 
   const rows = pageRows
     .map(
-      (entry) => {
-        const method = methods?.[entry.team_display_name];
-        const methodLine =
-          methods === undefined
-            ? ""
-            : `<span class="lb-method${method ? "" : " lb-method-none"}">${escapeHtml(
-                method ?? FINAL_TEST_METHOD_SEEDED,
-              )}</span>`;
-        return `
+      (entry) => `
       <tr>
         <td class="lb-rank">${formatNumber(entry.rank)}</td>
-        <td class="lb-team">${escapeHtml(entry.team_display_name)}${rankMedal(entry)}${originBadge(entry)}${tagBadge(entry)}${methodLine}</td>
+        <td class="lb-team">${escapeHtml(entry.team_display_name)}${rankMedal(entry)}${originBadge(entry)}${tagBadge(entry)}${methodLineFor(methods, entry.team_display_name)}</td>
         ${metricNames
           .map((name) => {
             const value = entry.metrics[name];
@@ -567,8 +576,7 @@ export function renderBoard(
           })
           .join("")}
         <td>${entry.mean_rank === undefined ? "—" : formatNumber(entry.mean_rank)}</td>
-      </tr>`;
-      },
+      </tr>`,
     )
     .join("");
 
