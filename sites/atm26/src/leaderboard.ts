@@ -10,6 +10,9 @@
 
 import { resolveAsset } from "./basePath";
 import {
+  FINAL_TEST_METHODS,
+  FINAL_TEST_METHOD_NOTE,
+  FINAL_TEST_METHOD_SEEDED,
   LEADERBOARD_NOTICE,
   PHASE_NOTICES,
   PHASE_UPDATE_LOGS,
@@ -537,12 +540,26 @@ export function renderBoard(
     `<th scope="col" class="is-sortable" data-sort="mean_rank">Mean rank</th>`,
   ].join("");
 
+  // The completed Final Test board also names the method each team submitted.
+  // The names live in content.ts, not in the generated leaderboard data, so a
+  // republish of the ranking cannot drop them. Other boards render as before.
+  const methods =
+    phase.id === "miccai26-final-test" ? FINAL_TEST_METHODS[trackId] : undefined;
+
   const rows = pageRows
     .map(
-      (entry) => `
+      (entry) => {
+        const method = methods?.[entry.team_display_name];
+        const methodLine =
+          methods === undefined
+            ? ""
+            : `<span class="lb-method${method ? "" : " lb-method-none"}">${escapeHtml(
+                method ?? FINAL_TEST_METHOD_SEEDED,
+              )}</span>`;
+        return `
       <tr>
         <td class="lb-rank">${formatNumber(entry.rank)}</td>
-        <td class="lb-team">${escapeHtml(entry.team_display_name)}${rankMedal(entry)}${originBadge(entry)}${tagBadge(entry)}</td>
+        <td class="lb-team">${escapeHtml(entry.team_display_name)}${rankMedal(entry)}${originBadge(entry)}${tagBadge(entry)}${methodLine}</td>
         ${metricNames
           .map((name) => {
             const value = entry.metrics[name];
@@ -550,7 +567,8 @@ export function renderBoard(
           })
           .join("")}
         <td>${entry.mean_rank === undefined ? "—" : formatNumber(entry.mean_rank)}</td>
-      </tr>`,
+      </tr>`;
+      },
     )
     .join("");
 
@@ -594,7 +612,8 @@ export function renderBoard(
           <thead><tr>${headers}</tr></thead>
           <tbody>${rows}</tbody>
         </table>
-      </div>` : ""}
+      </div>
+      ${methods ? `<p class="lb-method-note">${escapeHtml(FINAL_TEST_METHOD_NOTE)}</p>` : ""}` : ""}
     </div>`;
 }
 

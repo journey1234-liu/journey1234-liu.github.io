@@ -55,6 +55,7 @@ sites/atm26/
     styles.css
   tests/
     leaderboard.test.ts     # validates public/data/leaderboard.json + schema
+    finalTestMethods.test.ts # Final Test board method names: coverage, dashes, other boards untouched
     basePath.test.ts        # non-root base-path resolution
     secretScan.test.ts      # blocks private identifiers / credentials
     homeBanner.test.ts      # home page banner copy and styling
@@ -300,6 +301,22 @@ live Longterm Test board (its frozen rows tagged as challenge submissions and
 later Final Test results tagged as post-challenge). The leaderboard page notice
 is driven by `LEADERBOARD_NOTICE` in `content.ts`; per-phase update logs live in
 `PHASE_UPDATE_LOGS`.
+
+### Final Test method names
+
+The frozen MICCAI 26 Final Test board also shows the method each team
+submitted, as a second line under the team name. The names are **not** part of
+the generated `leaderboard.json`: they live in `FINAL_TEST_METHODS` in
+`content.ts`, keyed by track and exact `team_display_name`, so a republish of
+the ranking cannot drop them and the publisher needs no change. They are based
+on the methodology reports the teams attached to their Final Test submission
+(report title where one exists, a one-line description of the pipeline
+otherwise). Organizer-seeded rows have no report and render
+`FINAL_TEST_METHOD_SEEDED` instead; the footnote under the table is
+`FINAL_TEST_METHOD_NOTE`. Only `miccai26-final-test` renders this line — the
+Longterm Test and validation boards are unchanged. Adding a team to that board
+therefore means adding its label to `FINAL_TEST_METHODS`; the test suite fails
+if a row has no entry.
 
 ## Standalone repository
 

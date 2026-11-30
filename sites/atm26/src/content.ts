@@ -472,6 +472,65 @@ export const SUBMISSION_TAG_LABELS: Record<string, string> = {
   "post-miccai26": "Post-MICCAI 26 challenge submission",
 };
 
+/**
+ * Method names shown under the team on the frozen MICCAI 26 Final Test board.
+ *
+ * The Final Test intake asked every team for a methodology report (PDF) but
+ * never for a separate method-name field, so these labels come from the
+ * reports themselves: the report title where a team gave one, a one-line
+ * description of the submitted pipeline otherwise. `null` marks an
+ * organizer-seeded entry — those teams never submitted their own container, so
+ * no report exists. Keyed by track, then by the exact `team_display_name`.
+ */
+export const FINAL_TEST_METHODS: Record<
+  string,
+  Record<string, string | null>
+> = {
+  "track-1": {
+    "MUST-MEDAI": "Implicit SDF ensemble (two ResEnc U-Nets, fused at inference)",
+    usst: "Spherical Modulated Convolution with Geometrically Consistent Cosine Supervision",
+    topoaimlab: "ResEnc U-Net + Skeleton Recall, persistent-homology reconnection",
+    UpfHsp: "Single 3D nnU-Net (3d_fullres), no ensemble or TTA",
+    topoatm: "E086 · E034 MKC adaptive rebuild",
+    aimedlab: null,
+    BioMaker: "Native-resolution 3D residual U-Net",
+    bitzh: "Curriculum-Guided 3D nnU-Net",
+    junqiangmler: "Two-stage 3D V-Net (global + local)",
+    cyxai: null,
+    boricuabronchi: "C30 (nnU-Net 3d_fullres_SAS)",
+    GenMI: null,
+    amilab: "ASTRA-Net",
+    sunflower: "Branch-Aware Topology-Constrained Fine-Tuning",
+    uairway: "nnU-Net v2.6.4 two-stage 3D cascade",
+    zhaochenming: null,
+    sanmedai: "nnU-Net v2 with lung-ROI two-stage training",
+    austinpowers: "Mild Recall-Asymmetric Training for Binary Airway Tree Segmentation",
+    cemrg: "3D nnU-Net with xLSTM Encoder",
+  },
+  "track-2": {
+    "MUST-MEDAI":
+      "Dense nnU-Net → graph-implicit branch decoder → binary SDF fusion → monotone relabelling",
+    deeptree: "Graph Diffusion for Airway Anatomical Labeling",
+    junqiangmler: "Two-stage 3D V-Net cascade (binary → multi-class)",
+    UpfHsp: "Three 3D nnU-Nets (two binary + one multi-class)",
+    topoatm: "E087 · E084 Crop64 voxel-fusion",
+    bitzh: "nnU-Net + branch-graph classifier with tree decoding",
+    GenMI: null,
+    amilab: "ASTRA-Net topology mask + conditional 20-class classifier",
+    BioMaker: null,
+    cyxai: null,
+    fatm: "Two-Stage Hierarchical Segmentation (AutoTree)",
+    zhaochenming: null,
+  },
+};
+
+/** Shown instead of a method for the organizer-seeded Final Test entries. */
+export const FINAL_TEST_METHOD_SEEDED = "— no report (seeded)";
+
+/** Footnote under the Final Test board, explaining where the names come from. */
+export const FINAL_TEST_METHOD_NOTE =
+  "Method names are based on each team's Final Test methodology report; organizer-seeded entries have no report.";
+
 // Introduction paragraphs (mirrors the official challenge description).
 export const INTRODUCTION: string[] = [
   "ATM26 is part of the SENSAR (Sino-European Surgical Autonomy in Robotics) Network challenges. The SENSAR Network is focused on innovative, reproducible solutions for surgical autonomy and robot assisted interventions. ATM26 is organized in conjunction with MICCAI 2026, which was held in Strasbourg, September 27 - October 1, 2026.",

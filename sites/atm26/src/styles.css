@@ -343,6 +343,32 @@ th.lb-team {
   text-align: left;
 }
 
+/* Method name under the team on the frozen Final Test board. The cell keeps
+   `nowrap` for the name and badges; this line opts back into wrapping and is
+   capped so one long report title cannot stretch the metric columns. */
+.lb-method {
+  display: block;
+  margin-top: 0.2rem;
+  max-width: 15rem;
+  white-space: normal;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.lb-method-none {
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.lb-method-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .lb-rank {
   font-weight: 700;
   color: var(--primary);
