@@ -116,6 +116,33 @@ describe("Final Test method names", () => {
     }
   });
 
+  it("leaves a team missing from the map unlabelled instead of calling it seeded", () => {
+    // Guards the hasOwn check: only a mapped null means "seeded, no report".
+    const track = {
+      metrics: [
+        { name: "DSC", higher_is_better: true },
+        { name: "clDice", higher_is_better: true },
+        { name: "TLD", higher_is_better: true },
+        { name: "BD", higher_is_better: true },
+        { name: "Betti0Error", higher_is_better: false },
+      ],
+      entries: [
+        {
+          rank: 1,
+          team_display_name: "Some Future Team",
+          metrics: { DSC: 0.9, clDice: 0.9, TLD: 0.9, BD: 0.9, Betti0Error: 0 },
+          mean_rank: 1,
+        },
+      ],
+    };
+    const html = renderBoard(FINAL_TEST, "track-1", track, "", ASC, {
+      size: 0,
+      index: 0,
+    });
+    expect(html).not.toContain('<span class="lb-method');
+    expect(html).not.toContain(FINAL_TEST_METHOD_SEEDED);
+  });
+
   it("escapes nothing that needs escaping but keeps the text exact", () => {
     const html = board("track-2");
     // The arrows and middots are literal Unicode, not HTML entities.
