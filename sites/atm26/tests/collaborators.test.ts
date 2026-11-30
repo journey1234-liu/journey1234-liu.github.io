@@ -64,7 +64,16 @@ describe("home collaborator band", () => {
     );
     const keys = COLLABORATORS.logos.map((logo) => sortKey(logo.name));
     expect(keys).toEqual([...keys].sort());
-    expect(COLLABORATORS.intro).toContain("alphabetical");
+  });
+
+  it("uses the requested introduction and drops the trademark footnote", () => {
+    expect(COLLABORATORS.intro).toBe(
+      "The Airway Tree Modeling (ATM) benchmark series has attracted broad participation from leading international universities, hospitals, research institutes, and industry partners to jointly build and advance the initiative. Collaborating institutions are listed below.",
+    );
+    const html = renderHome();
+    expect(html).toContain("Collaborating institutions are listed below.");
+    expect(html).not.toContain("Logos are trademarks");
+    expect(html).not.toContain("collaborators-note");
   });
 
   it("ships one trimmed WebP per logo at strip resolution", () => {

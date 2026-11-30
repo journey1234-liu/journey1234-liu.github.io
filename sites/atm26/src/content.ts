@@ -196,7 +196,6 @@ export interface CollaboratorSection {
   intro: string;
   /** Alphabetical; `tests/collaborators.test.ts` re-checks the order. */
   logos: CollaboratorLogo[];
-  note: string;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -815,7 +814,7 @@ export const COLLABORATORS: CollaboratorSection = {
   kicker: "Network",
   title: "Collaborators",
   intro:
-    "The Airway Tree Modeling challenge series is developed with collaborating universities, hospitals and industry partners, shown here in alphabetical order.",
+    "The Airway Tree Modeling (ATM) benchmark series has attracted broad participation from leading international universities, hospitals, research institutes, and industry partners to jointly build and advance the initiative. Collaborating institutions are listed below.",
   logos: [
     { name: "Alibaba DAMO Academy", src: "img/collaborators/alibaba-damo-academy.webp", width: 399, height: 120 },
     { name: "Busan Medical Center", src: "img/collaborators/busan-medical-center.webp", width: 598, height: 95 },
@@ -859,7 +858,6 @@ export const COLLABORATORS: CollaboratorSection = {
     { name: "University of Science and Technology of China", src: "img/collaborators/university-of-science-and-technology-of-china.webp", width: 120, height: 120 },
     { name: "West China Hospital, Sichuan University", src: "img/collaborators/west-china-hospital-sichuan-university.webp", width: 143, height: 120 },
   ],
-  note: "Logos are trademarks of their respective owners and are shown here to credit the collaboration.",
 };
 
 export const CITATIONS: CitationItem[] = [

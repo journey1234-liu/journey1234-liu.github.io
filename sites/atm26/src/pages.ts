@@ -253,7 +253,6 @@ function renderCollaboratorsSection(): string {
           </div>
         </div>
       </div>
-      <p class="muted collaborators-note">${escapeHtml(COLLABORATORS.note)}</p>
     </section>`;
 }
 
