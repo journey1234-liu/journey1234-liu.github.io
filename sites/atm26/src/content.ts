@@ -814,7 +814,7 @@ export const COLLABORATORS: CollaboratorSection = {
   kicker: "Network",
   title: "Collaborators",
   intro:
-    "The Airway Tree Modeling (ATM) benchmark series has attracted broad participation from leading international universities, hospitals, research institutes, and industry partners to jointly build and advance the initiative. Collaborating institutions are listed below.",
+    "The Airway Tree Modeling (ATM) benchmark series has attracted more than 1,500 collaborators from leading international universities, hospitals, research institutes, and industry partners to jointly build and advance the initiative. Collaborating institutions are listed below.",
   logos: [
     { name: "Alibaba DAMO Academy", src: "img/collaborators/alibaba-damo-academy.webp", width: 399, height: 120 },
     { name: "Busan Medical Center", src: "img/collaborators/busan-medical-center.webp", width: 598, height: 95 },

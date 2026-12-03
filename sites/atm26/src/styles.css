@@ -1964,6 +1964,9 @@ summary {
 
 .logo-marquee {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
   overflow: hidden;
   margin: 1.25rem 0 0.75rem;
   padding: 0.9rem 0;
@@ -1973,10 +1976,15 @@ summary {
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
+/* Each row is its own seamless marquee: two identical copies in one track, so
+   -50% lands on the first copy's start. A row that ends a few pixels earlier
+   than its neighbour can no longer leave a hole at the loop seam — the copy's
+   own trailing padding supplies the gap between the last and first mark. */
 .logo-marquee-track {
   display: flex;
   width: max-content;
   animation: logo-marquee-scroll 62s linear infinite;
+  will-change: transform;
 }
 
 .logo-marquee:hover .logo-marquee-track,
@@ -1984,17 +1992,12 @@ summary {
   animation-play-state: paused;
 }
 
-.logo-marquee-set {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  padding-right: 1.5rem;
-}
-
 .logo-marquee-row {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 .logo-marquee-item {
@@ -2002,24 +2005,26 @@ summary {
 }
 
 /* Each mark is sized by the same two caps, but written as an explicit width so
-   the box is already reserved before the (lazy) file arrives: the ratio comes
-   from the asset through --logo-ratio, and the width expression resolves to
-   min(60px * ratio, 300px) — the old max-height / max-width fit. Both rows use
-   that height, so a row is exactly as tall as its tallest mark. */
+   the box is reserved before the file arrives: the ratio comes from the asset
+   through --logo-ratio, and the width expression resolves to
+   min(60px * ratio, 300px) — the old max-height / max-width fit. The band loads
+   these eagerly: a mark that scrolls into view mid-loop must already be there,
+   or the strip shows a blank for a moment. */
 .logo-marquee-item img {
   display: block;
   width: min(300px, 60px * var(--logo-ratio, 1));
   aspect-ratio: var(--logo-ratio, 1);
   height: auto;
+  backface-visibility: hidden;
 }
 
 @keyframes logo-marquee-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -2161,9 +2166,10 @@ summary {
 
   .logo-marquee-track {
     animation: none;
+    will-change: auto;
   }
 
-  .logo-marquee-set[aria-hidden="true"] {
+  .logo-marquee-row[aria-hidden="true"] {
     display: none;
   }
 }
@@ -2199,13 +2205,13 @@ summary {
     padding: 1.25rem;
   }
 
-  .logo-marquee-set {
+  .logo-marquee {
     gap: 0.7rem;
-    padding-right: 0.9rem;
   }
 
   .logo-marquee-row {
     gap: 0.9rem;
+    padding-right: 0.9rem;
   }
 
   .logo-marquee-item img {

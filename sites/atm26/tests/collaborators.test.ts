@@ -1,8 +1,9 @@
 // Home-page collaborator band: the logo set, its generated assets and the
-// seamless-loop contract. The band reuses the workshop photo marquee (the same
-// block rendered twice, translated by exactly -50%) and runs the same way, so
-// the marks pass in alphabetical order. Two rows of marks share one track to
-// keep the strip about half as long as a single row of the same logos.
+// seamless-loop contract. Each of the two rows is rendered twice in its own
+// track and translated by exactly -50%, so every row loops on its own width;
+// a row that ends a few pixels earlier cannot leave a hole at the seam. The
+// marks pass in alphabetical order, and the rows are balanced so they travel
+// at the same speed.
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -36,21 +37,22 @@ const ASSET_MAX_HEIGHT = 124;
 const displayWidth = (width: number, height: number): number =>
   Math.min(MAX_WIDTH, (ROW_HEIGHT * width) / height);
 
-/** The first copy of the band, i.e. everything before the hidden duplicate. */
-function firstSet(html: string): string {
-  const start = html.indexOf('<div class="logo-marquee-set">');
-  const end = html.indexOf('<div class="logo-marquee-set" aria-hidden="true">');
-  expect(start).toBeGreaterThan(-1);
-  expect(end).toBeGreaterThan(start);
-  return html.slice(start, end);
+/** Markup of each track's first (visible) row, before the hidden duplicate. */
+function firstRows(html: string): string[] {
+  const tracks = html.split('<div class="logo-marquee-track">').slice(1);
+  expect(tracks).toHaveLength(2);
+  return tracks.map((track) => {
+    const hiddenAt = track.indexOf('<div class="logo-marquee-row" aria-hidden="true">');
+    expect(hiddenAt).toBeGreaterThan(-1);
+    return track.slice(0, hiddenAt);
+  });
 }
 
 /** Names in each row of the first copy, in render order. */
 function rowNames(html: string): string[][] {
-  return firstSet(html)
-    .split('<div class="logo-marquee-row">')
-    .slice(1)
-    .map((row) => [...row.matchAll(/alt="([^"]+)"/g)].map((match) => unattr(match[1])));
+  return firstRows(html).map((row) =>
+    [...row.matchAll(/alt="([^"]+)"/g)].map((match) => unattr(match[1])),
+  );
 }
 
 describe("home collaborator band", () => {
@@ -68,7 +70,7 @@ describe("home collaborator band", () => {
 
   it("uses the requested introduction and drops the trademark footnote", () => {
     expect(COLLABORATORS.intro).toBe(
-      "The Airway Tree Modeling (ATM) benchmark series has attracted broad participation from leading international universities, hospitals, research institutes, and industry partners to jointly build and advance the initiative. Collaborating institutions are listed below.",
+      "The Airway Tree Modeling (ATM) benchmark series has attracted more than 1,500 collaborators from leading international universities, hospitals, research institutes, and industry partners to jointly build and advance the initiative. Collaborating institutions are listed below.",
     );
     const html = renderHome();
     expect(html).toContain("Collaborating institutions are listed below.");
@@ -94,12 +96,12 @@ describe("home collaborator band", () => {
     }
   });
 
-  it("renders the block twice for the seamless loop", () => {
+  it("renders each row twice for the seamless loop", () => {
     const html = renderHome();
     expect(html).toContain('id="collaborators"');
-    expect(html.match(/class="logo-marquee-set"/g)).toHaveLength(2);
-    expect(html.match(/class="logo-marquee-set" aria-hidden="true"/g)).toHaveLength(1);
+    expect(html.match(/class="logo-marquee-track"/g)).toHaveLength(2);
     expect(html.match(/class="logo-marquee-row"/g)).toHaveLength(4);
+    expect(html.match(/class="logo-marquee-row" aria-hidden="true"/g)).toHaveLength(2);
     expect(html.match(/class="logo-marquee-item"/g)).toHaveLength(
       COLLABORATORS.logos.length * 2,
     );
@@ -108,7 +110,7 @@ describe("home collaborator band", () => {
     );
   });
 
-  it("splits the set over two rows, keeping the alphabetical run intact", () => {
+  it("splits the list over two rows, keeping the alphabetical run intact", () => {
     const rows = rowNames(renderHome());
     expect(rows).toHaveLength(2);
     const [first, second] = rows;
@@ -133,17 +135,17 @@ describe("home collaborator band", () => {
   });
 
   it("names every mark and reserves its box", () => {
-    const set = firstSet(renderHome());
+    const firstCopy = firstRows(renderHome()).join("");
     for (const logo of COLLABORATORS.logos) {
-      expect(set).toContain(`alt="${attr(logo.name)}"`);
-      expect(set).toContain(`width="${logo.width}"`);
-      expect(set).toContain(`height="${logo.height}"`);
+      expect(firstCopy).toContain(`alt="${attr(logo.name)}"`);
+      expect(firstCopy).toContain(`width="${logo.width}"`);
+      expect(firstCopy).toContain(`height="${logo.height}"`);
     }
-    // Lazy is safe here: the band sits at the page bottom and the browser
-    // loads well outside the viewport, so pieces never pop in mid-scroll.
-    expect(set).not.toContain('loading="eager"');
-    expect(set.match(/loading="lazy"/g)).toHaveLength(COLLABORATORS.logos.length);
-    expect(set.match(/decoding="async"/g)).toHaveLength(COLLABORATORS.logos.length);
+    // The copy is already moving when it enters the viewport: a lazy mark
+    // would leave a blank slot until its file arrives. Load the band eagerly.
+    expect(firstCopy).not.toContain('loading="lazy"');
+    expect(firstCopy.match(/loading="eager"/g)).toHaveLength(COLLABORATORS.logos.length);
+    expect(firstCopy.match(/decoding="async"/g)).toHaveLength(COLLABORATORS.logos.length);
   });
 
   it("closes the home page, after the About section", () => {
@@ -160,20 +162,22 @@ describe("home collaborator band", () => {
     const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
     const keyframes =
       /@keyframes logo-marquee-scroll \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
-    // From 0 to -50%: the block moves left, so the next letters enter on the
-    // right, in the same direction as the workshop photo strip.
-    expect(keyframes.indexOf("translateX(0)")).toBeGreaterThan(-1);
-    expect(keyframes.indexOf("translateX(0)")).toBeLessThan(
-      keyframes.indexOf("translateX(-50%)"),
+    // From 0 to -50%: each track moves left by exactly one copy, so the next
+    // letters enter on the right, in the same direction as the photo strip.
+    expect(keyframes.indexOf("translate3d(0, 0, 0)")).toBeGreaterThan(-1);
+    expect(keyframes.indexOf("translate3d(0, 0, 0)")).toBeLessThan(
+      keyframes.indexOf("translate3d(-50%, 0, 0)"),
     );
     expect(css).toMatch(
       /\.logo-marquee:hover \.logo-marquee-track,[\s\S]*?animation-play-state: paused;/,
     );
     expect(css).toMatch(/\.logo-marquee-track \{[\s\S]*?animation: logo-marquee-scroll/);
+    expect(css).toMatch(/\.logo-marquee-track \{[\s\S]*?will-change: transform;/);
     expect(css).toMatch(/width: min\(\d+px, \d+px \* var\(--logo-ratio, 1\)\);/);
     expect(css).toMatch(/aspect-ratio: var\(--logo-ratio, 1\);/);
-    expect(css).toMatch(/\.logo-marquee-set \{[\s\S]*?flex-direction: column;/);
-    expect(css).toMatch(/\.logo-marquee-row \{[\s\S]*?gap: 1\.5rem;/);
+    expect(css).toMatch(
+      /\.logo-marquee-row \{[\s\S]*?gap: 1\.5rem;[\s\S]*?padding-right: 1\.5rem;/,
+    );
   });
 
   it("falls back to a plain horizontal scroller for reduced motion", () => {
@@ -184,7 +188,7 @@ describe("home collaborator band", () => {
     expect(reduced).toContain("overflow-x: auto;");
     expect(reduced).toMatch(/\.logo-marquee-track \{\s*animation: none;/);
     expect(reduced).toMatch(
-      /\.logo-marquee-set\[aria-hidden="true"\] \{\s*display: none;/,
+      /\.logo-marquee-row\[aria-hidden="true"\] \{\s*display: none;/,
     );
   });
 });

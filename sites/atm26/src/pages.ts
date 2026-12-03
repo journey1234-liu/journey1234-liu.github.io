@@ -188,7 +188,7 @@ function renderCollaboratorLogo(logo: CollaboratorLogo): string {
                 width="${escapeHtml(logo.width)}"
                 height="${escapeHtml(logo.height)}"
                 style="--logo-ratio: ${(logo.width / logo.height).toFixed(3)}"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>`;
@@ -207,10 +207,9 @@ function logoDisplayWidth(logo: CollaboratorLogo): number {
 }
 
 /**
- * Split the alphabetical list into the two rows of the band. Both rows share
- * one scrolling track, so a row that came out much shorter would leave a hole
- * at the loop seam; picking the split with the closest row widths keeps the
- * rows the same length and therefore travelling at the same speed.
+ * Split the alphabetical list into the two rows of the band. Each row scrolls
+ * on its own track, so a shorter row can no longer leave a hole at the seam;
+ * balancing the widths still keeps both rows at the same speed and density.
  */
 function splitCollaboratorRows(logos: CollaboratorLogo[]): [CollaboratorLogo[], CollaboratorLogo[]] {
   const widths = logos.map(logoDisplayWidth);
@@ -232,26 +231,30 @@ function splitCollaboratorRows(logos: CollaboratorLogo[]): [CollaboratorLogo[], 
 
 /** One row of marks; order is preserved so the band stays alphabetical. */
 function renderCollaboratorRow(logos: CollaboratorLogo[]): string {
+  return logos.map(renderCollaboratorLogo).join("");
+}
+
+/** One row rendered twice: translating the track by -50% lands on itself. */
+function renderCollaboratorTrack(logos: CollaboratorLogo[]): string {
+  const row = renderCollaboratorRow(logos);
   return `
-          <div class="logo-marquee-row">${logos.map(renderCollaboratorLogo).join("")}
+          <div class="logo-marquee-track">
+            <div class="logo-marquee-row">${row}
+            </div>
+            <div class="logo-marquee-row" aria-hidden="true">${row}
+            </div>
           </div>`;
 }
 
 /** Closing home-page band crediting the challenge series' collaborators. */
 function renderCollaboratorsSection(): string {
-  const rows = splitCollaboratorRows(COLLABORATORS.logos).map(renderCollaboratorRow).join("");
+  const tracks = splitCollaboratorRows(COLLABORATORS.logos).map(renderCollaboratorTrack).join("");
   return `
     <section class="panel collaborators-panel" id="collaborators">
       <div class="section-kicker">${escapeHtml(COLLABORATORS.kicker)}</div>
       <h2>${escapeHtml(COLLABORATORS.title)}</h2>
       <p class="muted collaborators-intro">${escapeHtml(COLLABORATORS.intro)}</p>
-      <div class="logo-marquee" role="group" aria-label="Collaborating institutions">
-        <div class="logo-marquee-track">
-          <div class="logo-marquee-set">${rows}
-          </div>
-          <div class="logo-marquee-set" aria-hidden="true">${rows}
-          </div>
-        </div>
+      <div class="logo-marquee" role="group" aria-label="Collaborating institutions">${tracks}
       </div>
     </section>`;
 }
