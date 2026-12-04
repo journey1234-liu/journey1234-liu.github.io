@@ -237,8 +237,13 @@ function renderCollaboratorRow(logos: CollaboratorLogo[]): string {
 /** One row rendered twice: translating the track by -50% lands on itself. */
 function renderCollaboratorTrack(logos: CollaboratorLogo[]): string {
   const row = renderCollaboratorRow(logos);
+  // One loop travels one copy. Scale the duration with the row so every row
+  // keeps the same optical speed (about 60 px/s) as the list grows.
+  const loopWidth = logos.reduce((sum, logo) => sum + logoDisplayWidth(logo), 0)
+    + LOGO_ROW_GAP * logos.length;
+  const duration = Math.max(30, Math.round(loopWidth / 60));
   return `
-          <div class="logo-marquee-track">
+          <div class="logo-marquee-track" style="--marquee-duration: ${duration}s">
             <div class="logo-marquee-row">${row}
             </div>
             <div class="logo-marquee-row" aria-hidden="true">${row}

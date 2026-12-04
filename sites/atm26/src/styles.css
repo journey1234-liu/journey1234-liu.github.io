@@ -1983,7 +1983,7 @@ summary {
 .logo-marquee-track {
   display: flex;
   width: max-content;
-  animation: logo-marquee-scroll 62s linear infinite;
+  animation: logo-marquee-scroll var(--marquee-duration, 62s) linear infinite;
   will-change: transform;
 }
 

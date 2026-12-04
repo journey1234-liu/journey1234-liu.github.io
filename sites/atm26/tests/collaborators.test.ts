@@ -39,7 +39,7 @@ const displayWidth = (width: number, height: number): number =>
 
 /** Markup of each track's first (visible) row, before the hidden duplicate. */
 function firstRows(html: string): string[] {
-  const tracks = html.split('<div class="logo-marquee-track">').slice(1);
+  const tracks = html.split('<div class="logo-marquee-track"').slice(1);
   expect(tracks).toHaveLength(2);
   return tracks.map((track) => {
     const hiddenAt = track.indexOf('<div class="logo-marquee-row" aria-hidden="true">');
@@ -132,6 +132,20 @@ describe("home collaborator band", () => {
     );
     const longest = Math.max(...widths);
     expect(Math.abs(widths[0] - widths[1])).toBeLessThan(longest * 0.05);
+  });
+
+  it("scales the loop duration with the row so the speed stays constant", () => {
+    const html = renderHome();
+    const durations = [...html.matchAll(/--marquee-duration: (\d+)s/g)].map((match) =>
+      Number(match[1]),
+    );
+    expect(durations).toHaveLength(2);
+    for (const duration of durations) {
+      expect(duration).toBeGreaterThan(30);
+    }
+    // The rows are balanced, so their one-copy widths — and durations — are
+    // within a few seconds of each other.
+    expect(Math.max(...durations) - Math.min(...durations)).toBeLessThanOrEqual(5);
   });
 
   it("names every mark and reserves its box", () => {
