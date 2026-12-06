@@ -156,6 +156,7 @@ export function parseJobSnapshot(value: unknown): JobSnapshot | null {
     drive_upload: isRecord(value.drive_upload)
       ? normalizeProgress(value.drive_upload)
       : null,
+    storage: value.storage === "drive" ? "drive" : "server",
     inference: normalizeInference(value.inference),
     log,
     result: normalizeResult(value.result),

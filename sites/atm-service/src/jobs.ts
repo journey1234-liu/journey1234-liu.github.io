@@ -58,11 +58,14 @@ export interface JobSnapshot {
   files: JobFile[];
   upload: JobProgress;
   drive_upload: JobProgress | null;
+  storage: StorageMode;
   inference: JobInferenceProgress | null;
   log: JobLogEntry[];
   result: JobResult | null;
   error: string | null;
 }
+
+export type StorageMode = "drive" | "server";
 
 export type MilestoneState =
   | "fetching"
@@ -104,6 +107,26 @@ export const MILESTONES: readonly Milestone[] = [
     detail: "Packing predictions into a ZIP and uploading it to Google Drive.",
   },
 ] as const;
+
+/** Milestone copy for the backend's storage mode (Drive vs host mirror). */
+export function milestonesFor(storage: StorageMode): readonly Milestone[] {
+  if (storage === "drive") return MILESTONES;
+  return MILESTONES.map((milestone) => {
+    if (milestone.state === "fetching") {
+      return {
+        ...milestone,
+        detail: "The server is reading your scans from its storage.",
+      };
+    }
+    if (milestone.state === "uploading_results") {
+      return {
+        ...milestone,
+        detail: "Packing predictions into a ZIP and storing it for download.",
+      };
+    }
+    return milestone;
+  });
+}
 
 export type MilestoneStatus = "pending" | "active" | "done" | "error";
 

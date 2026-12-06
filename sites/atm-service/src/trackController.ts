@@ -18,6 +18,8 @@ import {
 import { CHECK_ICON, ERROR_ICON } from "./icons";
 import {
   MILESTONES,
+  milestonesFor,
+  type StorageMode,
   milestoneStatuses,
   type JobLogEntry,
   type JobSnapshot,
@@ -148,6 +150,7 @@ export class TrackController {
   private lastActiveState: JobState = "uploading";
   private lastAppliedRank = -1;
   private lastMilestoneKey = "";
+  private storage: StorageMode = "server";
   private lastLogKey = "";
   private lastAnnouncedState: JobState | null = null;
 
@@ -537,6 +540,7 @@ export class TrackController {
     const rank = STATE_ORDER[snapshot.state];
     if (rank < this.lastAppliedRank) return;
     this.lastAppliedRank = rank;
+    this.storage = snapshot.storage;
 
     this.renderMilestones(
       milestoneStatuses(snapshot.state, this.lastActiveState),
@@ -591,11 +595,11 @@ export class TrackController {
   }
 
   private renderMilestones(statuses: MilestoneStatus[]): void {
-    const key = statuses.join("|");
+    const key = `${this.storage}|${statuses.join("|")}`;
     if (key === this.lastMilestoneKey) return;
     this.lastMilestoneKey = key;
 
-    const items = MILESTONES.map((milestone, index) => {
+    const items = milestonesFor(this.storage).map((milestone, index) => {
       const status = statuses[index] ?? "pending";
       const item = document.createElement("li");
       item.className = `milestone-item is-${status}`;
