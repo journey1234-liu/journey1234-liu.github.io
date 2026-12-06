@@ -1,0 +1,746 @@
+/* ATM26 Service-specific components.
+   The shared ATM26 visual language lives in styles.css; this file adds only
+   the upload workflow, processing timeline, inference bar, log and results. */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Page framing ------------------------------------------------------------- */
+.service-hero {
+  margin-bottom: 1.75rem;
+}
+
+.service-panel h2 {
+  margin: 0 0 0.5rem;
+}
+
+.service-intro {
+  max-width: 72ch;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.service-config-notice {
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.service-track-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Track cards -------------------------------------------------------------- */
+.service-track-card {
+  min-width: 0;
+}
+
+.service-track-cover {
+  min-height: 164px;
+}
+
+.service-track-cover .task-card-cover-number {
+  font-size: 5.5rem;
+}
+
+.task-card--track-2 .service-track-cover {
+  background: radial-gradient(120% 110% at 16% 0%, #231c44 0%, #0e1324 52%, #070c15 100%);
+}
+
+.service-track-body {
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.service-track-description {
+  line-height: 1.5 !important;
+}
+
+.task-card .service-track-io {
+  margin: 0.1rem 0 0.25rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: #4b5563;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.service-upload-button {
+  width: 100%;
+  margin-top: 0.1rem;
+}
+
+/* Buttons ------------------------------------------------------------------ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.65rem;
+  padding: 0.62rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.button-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--primary);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.button:disabled {
+  border-color: var(--border-strong);
+  background: #eef0f2;
+  color: #7b818a;
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.button-icon {
+  display: inline-flex;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.button-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Upload progress ---------------------------------------------------------- */
+.progress-block {
+  margin-top: 0.15rem;
+}
+
+.task-card .progress-label {
+  margin: 0 0 0.35rem;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid #d7dbe0;
+  border-radius: 999px;
+  background: #eef0f2;
+  box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary) 55%, #c22c50);
+  transition: width 160ms ease;
+}
+
+/* Selected files ----------------------------------------------------------- */
+.selected-files {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.selected-files-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.selected-files-title {
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.selected-files-count {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.link-button {
+  padding: 0.15rem 0.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.link-button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.selected-file-list {
+  max-height: 190px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.selected-file-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.38rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.selected-file-item:first-child {
+  border-top: 0;
+}
+
+.selected-file-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  min-width: 0;
+}
+
+.selected-file-name {
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.selected-file-size {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.file-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.file-remove:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.file-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+/* Inline validation -------------------------------------------------------- */
+.inline-notice {
+  padding: 0.6rem 0.72rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.inline-notice-error {
+  border: 1px solid var(--error-border);
+  background: var(--error-bg);
+  color: #7f1d1d;
+}
+
+/* Processing timeline ------------------------------------------------------ */
+.job-status {
+  margin-top: 0.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.job-status-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.job-status-head h4 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.connection-note {
+  color: var(--accent-amber);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.milestone-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.milestone-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.18rem 0 0.52rem;
+}
+
+/* The timeline rule runs between milestone markers. */
+.milestone-item::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  bottom: -3px;
+  left: 10px;
+  width: 2px;
+  background: #e7e9ec;
+}
+
+.milestone-item:last-child::before {
+  display: none;
+}
+
+.milestone-marker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.milestone-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.milestone-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--primary-soft);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: service-spin 900ms linear infinite;
+}
+
+.milestone-marker.is-done {
+  color: #15803d;
+}
+
+.milestone-marker.is-error {
+  color: #b91c1c;
+}
+
+.milestone-content {
+  min-width: 0;
+  padding-top: 0.05rem;
+}
+
+.task-card .milestone-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.milestone-item.is-active .task-card .milestone-title {
+  color: var(--text);
+}
+
+.milestone-item.is-active .milestone-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  background: var(--primary);
+  vertical-align: 0.08rem;
+}
+
+.milestone-item.is-error .task-card .milestone-title {
+  color: #991b1b;
+}
+
+.milestone-item.is-done .task-card .milestone-title {
+  color: var(--text);
+}
+
+.task-card .milestone-detail {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.milestone-item.is-error .task-card .milestone-detail {
+  color: #7f1d1d;
+}
+
+@keyframes service-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Neutral waiting state before the GPU worker starts. */
+.task-card .queue-note {
+  margin: 0.45rem 0 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Inference progress ------------------------------------------------------- */
+.inference-progress {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+}
+
+.task-card .inference-title {
+  margin: 0 0 0.3rem;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.inference-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.inference-percent {
+  color: var(--primary);
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.inference-count {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.task-card .inference-current {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* Server log --------------------------------------------------------------- */
+.job-log-panel {
+  margin-top: 0.85rem;
+  overflow: hidden;
+  border: 1px solid #223049;
+  border-radius: 8px;
+  background: var(--viewer-bg);
+}
+
+.job-log-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--viewer-line);
+  color: var(--viewer-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.job-log {
+  max-height: 220px;
+  padding: 0.55rem 0.7rem;
+  overflow-y: auto;
+  color: var(--viewer-text);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.73rem;
+  line-height: 1.5;
+  scrollbar-color: #40516a var(--viewer-bg);
+  scrollbar-width: thin;
+}
+
+.task-card .job-log-empty {
+  margin: 0;
+  color: var(--viewer-muted);
+  font-style: italic;
+}
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.06rem 0;
+}
+
+.log-time {
+  color: var(--viewer-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.log-message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.log-entry.log-success .log-message {
+  color: #86efac;
+}
+
+.log-entry.log-warning .log-message {
+  color: #fcd34d;
+}
+
+.log-entry.log-error .log-message {
+  color: #fca5a5;
+}
+
+/* Error card --------------------------------------------------------------- */
+.job-error-card {
+  margin-top: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--error-border);
+  border-left: 4px solid #b91c1c;
+  border-radius: 8px;
+  background: var(--error-bg);
+}
+
+.job-error-card h4 {
+  margin: 0 0 0.25rem;
+  color: #991b1b;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.job-error-card p {
+  margin: 0 0 0.7rem;
+  color: #7f1d1d;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Completion --------------------------------------------------------------- */
+.job-complete {
+  margin-top: 0.8rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  background: #f0fdf4;
+}
+
+.analysis-complete {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: #166534;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.analysis-complete-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #15803d;
+  color: #fff;
+  font-size: 0.74rem;
+  line-height: 1;
+}
+
+.task-card .result-summary {
+  margin: 0.4rem 0 0;
+  color: #3f6212;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+/* The download is the primary outcome: give it its own full-width row and
+   keep the secondary reset action compact beneath it. */
+.result-actions .button-primary {
+  flex: 1 1 100%;
+  white-space: nowrap;
+}
+
+.result-actions .button-secondary {
+  flex: 0 1 auto;
+}
+
+.task-card .drive-note {
+  margin: 0.6rem 0 0;
+  color: #3f6212;
+  font-size: 0.77rem;
+  line-height: 1.45;
+}
+
+.drive-note a {
+  color: #166534;
+  font-weight: 600;
+}
+
+/* Responsive --------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .service-track-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .service-hero {
+    margin-bottom: 1.25rem;
+  }
+
+  .service-panel {
+    padding: 1.25rem;
+  }
+
+  .service-track-cover {
+    min-height: 140px;
+  }
+
+  .service-track-cover .task-card-cover-number {
+    font-size: 4.75rem;
+  }
+
+  .job-log {
+    max-height: 190px;
+    font-size: 0.7rem;
+  }
+
+  .connection-note {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .progress-fill {
+    transition: none;
+  }
+
+  .milestone-spinner {
+    animation: none;
+    border-color: var(--primary);
+  }
+}

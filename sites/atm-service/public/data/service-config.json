@@ -1,0 +1,7 @@
+{
+  "apiBase": "",
+  "challengeUrl": "https://journey1234-liu.github.io/atm26/",
+  "maxFileSizeMB": 500,
+  "maxFiles": 20,
+  "accept": [".nii", ".nii.gz", ".mha"]
+}

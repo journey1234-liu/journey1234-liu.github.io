@@ -1,12 +1,13 @@
-# This repository hosts two independent static sites. The pipeline is split per
+# This repository hosts independent static sites. The pipeline is split per
 # site on purpose: each one is built on its own and assembled into its own
-# directory of the Pages artifact, so either can be extracted into a separate
-# repository (and domain) without touching the other.
+# directory of the Pages artifact, so any can be extracted into a separate
+# repository (and domain) without touching the others.
 #
-#   | Site               | Source            | Deployed at |
-#   |--------------------|-------------------|-------------|
-#   | Personal homepage  | `sites/homepage/` | `/`         |
-#   | ATM26 Challenge    | `sites/atm26/`    | `/atm26/`   |
+#   | Site               | Source              | Deployed at      |
+#   |--------------------|---------------------|------------------|
+#   | Personal homepage  | `sites/homepage/`   | `/`              |
+#   | ATM26 Challenge    | `sites/atm26/`      | `/atm26/`        |
+#   | ATM26 Service      | `sites/atm-service/`| `/atm-service/`  |
 #
 # Moving ATM26 to its own repository is a copy of `sites/atm26/` plus the
 # "ATM26 site" steps below — see `sites/atm26/README.md`.
@@ -72,13 +73,28 @@ jobs:
         working-directory: sites/atm26
         run: npm run build
 
+      # --- ATM26 Service site (/atm-service/) ------------------------------
+      - name: Install service site dependencies
+        working-directory: sites/atm-service
+        run: npm ci
+
+      - name: Test service site
+        working-directory: sites/atm-service
+        run: npm test
+
+      - name: Build service site (type-check + bundle)
+        working-directory: sites/atm-service
+        run: npm run build
+
       - name: Assemble Pages artifact
         run: |
           set -euo pipefail
-          mkdir -p deploy/atm26
+          mkdir -p deploy/atm26 deploy/atm-service
           cp -r sites/atm26/dist/. deploy/atm26/
+          cp -r sites/atm-service/dist/. deploy/atm-service/
           test -f deploy/index.html
           test -f deploy/atm26/index.html
+          test -f deploy/atm-service/index.html
 
       # Run after the site is assembled so a fresh snapshot replaces the
       # committed fallback instead of being overwritten by it. The token stays

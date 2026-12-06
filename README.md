@@ -1,31 +1,38 @@
 # journey1234-liu.github.io
 
-Personal GitHub Pages repository, currently hosting **two independent static
+Personal GitHub Pages repository, currently hosting **three independent static
 sites**:
 
 | Site | Source | Deployed at | Notes |
 |---|---|---|---|
 | Personal homepage | `sites/homepage/` | `/` | hand-written HTML/CSS/JS; build substitutes cross-site links |
 | ATM26 Challenge site | `sites/atm26/` | `/atm26/` | Vite + TypeScript SPA with the visitor panel; see its [README](sites/atm26/README.md) |
+| ATM26 Service site | `sites/atm-service/` | `/atm-service/` | single-page CT inference service (upload, live progress, ZIP download); see its [README](sites/atm-service/README.md) |
 
-The two sites share no files: `.github/workflows/deploy.yml` builds each one on
-its own and assembles them into a single Pages artifact. Either site can
-therefore be extracted into its own repository without touching the other — the
-ATM26 site documents that recipe in
+The sites share no files: `.github/workflows/deploy.yml` builds each one on its
+own and assembles them into a single Pages artifact. Any site can therefore be
+extracted into its own repository without touching the others — the ATM26 site
+documents that recipe in
 [`sites/atm26/README.md`](sites/atm26/README.md#standalone-repository).
+
+The service site talks to a private backend on the evaluation host; its API
+origin is read at runtime from `sites/atm-service/public/data/service-config.json`
+(the host's tunnel supervisor updates and pushes that one file when the tunnel
+address changes).
 
 ## Layout
 
 ```text
 .
-├── .github/workflows/deploy.yml   # builds both sites, deploys to Pages
+├── .github/workflows/deploy.yml   # builds all sites, deploys to Pages
 ├── sites/
 │   ├── homepage/
 │   │   ├── index.html  styles.css  script.js
 │   │   ├── data/  pages/  assets/
 │   │   ├── site.config.json       # atm26Url
 │   │   └── build.mjs              # substitutes __ATM26_URL__, writes the deploy dir
-│   └── atm26/                     # self-contained Vite site (src/ tests/ public/ tools/)
+│   ├── atm26/                     # self-contained Vite site (src/ tests/ public/ tools/)
+│   └── atm-service/               # Vite + TypeScript single-page inference client
 └── README.md
 ```
 
@@ -38,6 +45,9 @@ python3 -m http.server -d /tmp/homepage 8080
 
 # ATM26 site
 cd sites/atm26 && npm ci && npm run dev
+
+# ATM26 Service site (point it at a backend by editing public/data/service-config.json)
+cd sites/atm-service && npm ci && npm run dev
 ```
 
 ## Cross-site links
@@ -93,8 +103,9 @@ node --test tools/fetch_visits.test.mjs
 ## Deployment
 
 Push to `master`: GitHub Actions builds the homepage, runs the ATM26 test suite
-and visitor-tool tests, builds the ATM26 site, assembles `deploy/` (`/` =
-homepage, `/atm26/` = ATM26 site), and publishes it. A daily schedule rebuilds
+and visitor-tool tests, builds the ATM26 site, runs the service-site tests and
+build, assembles `deploy/` (`/` = homepage, `/atm26/` = ATM26 site,
+`/atm-service/` = inference service), and publishes it. A daily schedule rebuilds
 the same artifact so the ATM26 visitor snapshot stays fresh. GitHub Pages must
 use **GitHub Actions** as its source (Settings → Pages).
 
