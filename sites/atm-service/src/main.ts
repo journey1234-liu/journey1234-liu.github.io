@@ -152,7 +152,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
             </button>
           </div>
           <p class="drive-note">
-            Results are stored in Google Drive.
+            <span data-role="drive-note-text">Results are stored in Google Drive.</span>
             <a data-role="drive-link" target="_blank" rel="noopener noreferrer" hidden>Open the results folder</a>
           </p>
         </section>

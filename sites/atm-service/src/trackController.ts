@@ -86,6 +86,7 @@ interface CardElements {
   download: HTMLAnchorElement;
   newAnalysis: HTMLButtonElement;
   driveLink: HTMLAnchorElement;
+  driveNoteText: HTMLElement;
 }
 
 function errorText(error: unknown): string {
@@ -194,6 +195,7 @@ export class TrackController {
       download: byRole(root, "download"),
       newAnalysis: byRole(root, "new-analysis"),
       driveLink: byRole(root, "drive-link"),
+      driveNoteText: byRole(root, "drive-note-text"),
     };
 
     this.els.upload.addEventListener("click", this.handleUploadClick);
@@ -735,6 +737,11 @@ export class TrackController {
       this.els.download.removeAttribute("href");
       this.els.download.hidden = true;
     }
+
+    const storedInDrive = Boolean(result?.drive_url || result?.folder_url);
+    this.els.driveNoteText.textContent = storedInDrive
+      ? "Results are stored in Google Drive."
+      : "Results are stored on the evaluation server.";
 
     const folderUrl = safeHttpUrl(
       result?.folder_url,
