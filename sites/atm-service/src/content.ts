@@ -2,7 +2,7 @@
 
 export const SITE = {
   title: "AI呼吸专家",
-  subtitle: "打造「AI呼吸专家」，为重大呼吸疾病防控构建「数字底座」。",
+  subtitle: "打造「AI呼吸专家」，为重大呼吸疾病防控构建「数字底座」",
 } as const;
 
 export interface ServiceTrack {
