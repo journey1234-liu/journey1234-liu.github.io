@@ -1032,7 +1032,7 @@ export class TrackController {
     } else {
       this.els.upload.removeAttribute("aria-describedby");
       this.els.upload.title = this.active
-        ? "此赛道已有分析任务正在运行。"
+        ? "此功能已有分析任务正在运行。"
         : "";
     }
 

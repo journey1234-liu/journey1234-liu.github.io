@@ -37,7 +37,7 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
     number: "2",
     title: "分支级气道解剖命名",
     description:
-      "按分支为气道树分配解剖标签，覆盖该赛道的分支级命名体系。",
+      "按分支为气道树分配解剖标签，输出分支级解剖命名结果。",
     inputFigure: "img/tasks/ct-volume-thumb.webp",
     inputFigureAlt:
       "胸部 CT 的轴位、冠状位与矢状位切片合成体数据的三轴视图",
