@@ -1,8 +1,16 @@
 import "./service.css";
-import { currentBase, resolveAsset } from "./basePath";
+import { resolveAsset } from "./basePath";
 import { renderLogoMarquee } from "./collaborators";
 import { loadServiceConfig, type ServiceConfig } from "./config";
-import { INTRO, NETWORK, SERVICE_TRACKS, SITE, type ServiceTrack } from "./content";
+import {
+  INTRO,
+  NETWORK,
+  SERVICE_TRACKS,
+  SITE,
+  UPCOMING,
+  type ServiceTrack,
+  type UpcomingFeature,
+} from "./content";
 import { DOWNLOAD_ICON } from "./icons";
 import { TrackController } from "./trackController";
 
@@ -192,6 +200,18 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
     </article>`;
 }
 
+/** Placeholder panel for a capability that is not available yet. */
+function renderUpcomingCard(feature: UpcomingFeature): string {
+  return `
+          <article class="feature-card">
+            <div class="feature-head">
+              <h3>${escapeHtml(feature.title)}</h3>
+              <span class="feature-status">${escapeHtml(feature.status)}</span>
+            </div>
+            <p>${escapeHtml(feature.description)}</p>
+          </article>`;
+}
+
 function renderIntro(): string {
   const paragraphs = INTRO.paragraphs
     .map((text) => `<p>${escapeHtml(text)}</p>`)
@@ -221,12 +241,17 @@ function renderIntro(): string {
         <h2 id="network-title" class="visually-hidden">${escapeHtml(NETWORK.marqueeLabel)}</h2>
         <p class="network-lead">${escapeHtml(NETWORK.lead)}</p>
         ${renderLogoMarquee(NETWORK.marqueeLabel)}
+      </section>
+
+      <section class="upcoming" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title" class="upcoming-title">更多能力</h2>
+        <div class="upcoming-grid">${UPCOMING.map(renderUpcomingCard).join("")}
+        </div>
       </section>`;
 }
 
 function renderApp(config: ServiceConfig): string {
   const apiAvailable = config.apiBase.length > 0;
-  const base = currentBase();
   const tracks = SERVICE_TRACKS.map((track) =>
     renderTrackCard(track, apiAvailable),
   ).join("");
@@ -236,11 +261,6 @@ function renderApp(config: ServiceConfig): string {
 
     <main id="main" class="page" tabindex="-1">
       <section class="hero" aria-labelledby="service-page-title">
-        <a class="hero-brand" href="${escapeHtml(base)}" aria-label="${escapeHtml(SITE.title)} 首页">
-          <span class="hero-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v6.7"/><path d="M12 9.2 8.2 12.4"/><path d="M12 9.2l3.8 3.2"/><path d="M8.2 12.4v3.3"/><path d="M15.8 12.4v3.3"/><path d="M8.2 12.4 6.6 15.3"/><path d="M15.8 12.4l1.6 2.9"/></svg>
-          </span>
-        </a>
         <h1 id="service-page-title" lang="zh-CN">${escapeHtml(SITE.title)}</h1>
         <p class="hero-sub">${escapeHtml(SITE.subtitle)}</p>
       </section>

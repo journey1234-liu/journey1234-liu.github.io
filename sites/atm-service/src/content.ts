@@ -85,3 +85,28 @@ export const NETWORK = {
     "AI 呼吸专家已经被广泛地使用在各个国际顶尖高校、三甲医院、科研机构与产业伙伴的临床与科研工作中，累计超过 1,500 位合作者共同参与建设与推进。合作机构如下。",
   marqueeLabel: "合作机构",
 } as const;
+
+/**
+ * Entry panels for the next capabilities. They are placeholders: no artwork,
+ * no destination links yet, just the name and what the feature will cover.
+ */
+export interface UpcomingFeature {
+  title: string;
+  description: string;
+  status: string;
+}
+
+export const UPCOMING: readonly UpcomingFeature[] = [
+  {
+    title: "数字肺数据平台",
+    description:
+      "统一管理数字肺模型、影像与标注数据，支持按病种与队列检索、批量导出与版本追溯。",
+    status: "即将上线",
+  },
+  {
+    title: "重症肺炎演化",
+    description:
+      "对齐同一患者的多期 CT，追踪肺部病变随时间的演化轨迹，为重症肺炎的病程评估提供结构化视图。",
+    status: "即将上线",
+  },
+];

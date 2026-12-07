@@ -109,23 +109,6 @@ img {
   text-align: center;
 }
 
-.hero-brand {
-  display: inline-flex;
-  margin-bottom: 0.55rem;
-}
-
-.hero-mark {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #fff;
-  color: var(--navy);
-  box-shadow: 0 1px 2px rgba(22, 54, 92, 0.05);
-}
-
 .hero h1 {
   margin: 0;
   color: var(--navy);
@@ -1091,6 +1074,67 @@ img {
   }
 }
 
+/* Upcoming capability panels --------------------------------------------- */
+.upcoming {
+  max-width: 940px;
+  margin: 3rem auto 0;
+}
+
+.upcoming-title {
+  margin: 0 0 0.9rem;
+  color: var(--faint);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature-card {
+  padding: 1.05rem 1.15rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.feature-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.feature-card h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.feature-status {
+  flex: none;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: #8a7a58;
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+
+.feature-card p {
+  margin: 0.55rem 0 0;
+  color: #6f6a60;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
 /* Responsive -------------------------------------------------------------- */
 @media (max-width: 960px) {
   .fn-grid {
@@ -1201,6 +1245,10 @@ img {
 
   .logo-marquee-item img {
     max-width: 160px;
+  }
+
+  .upcoming-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

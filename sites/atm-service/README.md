@@ -13,7 +13,9 @@ The page is laid out as an editorial single column:
   (multi-class labels), each with a description, its clinical significance, the
   accepted formats, and its own upload → progress → log → download workflow;
 - **简介 (intro)** — the digital-lung narrative plus three highlights;
-- **合作机构 strip** — an auto-scrolling marquee of collaborating institutions.
+- **合作机构 strip** — an auto-scrolling marquee of collaborating institutions;
+- **更多能力** — placeholder panels for 数字肺数据平台 and 重症肺炎演化 (title,
+  one-line scope and a “即将上线” badge; deliberately no artwork and no links).
 
 Each function accepts `.nii`, `.nii.gz`, and `.mha` chest CT scans, uploads them
 sequentially with XHR byte progress, submits the job, tracks the server over SSE
