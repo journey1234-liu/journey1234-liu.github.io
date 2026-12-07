@@ -68,7 +68,7 @@ describe("selection validation", () => {
       limits,
     );
     expect(result.accepted).toEqual([]);
-    expect(result.errors[0]).toContain("limit is 3");
+    expect(result.errors[0]).toContain("单次最多 3 个");
   });
 
   it("reports oversized files with their human-readable size", () => {

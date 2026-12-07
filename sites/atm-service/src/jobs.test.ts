@@ -8,11 +8,11 @@ import {
 describe("job-state to milestone mapping", () => {
   it("defines the five service milestones in order", () => {
     expect(MILESTONES.map((milestone) => milestone.title)).toEqual([
-      "Fetching images",
-      "Preparing environment",
-      "Starting inference",
-      "Packing results",
-      "Uploading results",
+      "获取影像",
+      "准备环境",
+      "开始推理",
+      "打包结果",
+      "上传结果",
     ]);
   });
 

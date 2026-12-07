@@ -50,13 +50,13 @@ describe("percent clamping", () => {
   });
 
   it("uses the required upload wording", () => {
-    expect(uploadLabel(42.2)).toBe("Uploading your CT scans… 42%");
+    expect(uploadLabel(42.2)).toBe("正在上传 CT 影像… 42%");
   });
 
-  it("uses the required Google Drive copy wording", () => {
-    expect(driveUploadLabel(42.2)).toBe("Uploading to Google Drive… 42%");
-    expect(driveUploadLabel(-5)).toBe("Uploading to Google Drive… 0%");
-    expect(driveUploadLabel(500)).toBe("Uploading to Google Drive… 100%");
+  it("uses the required input-copy wording", () => {
+    expect(driveUploadLabel(42.2)).toBe("正在准备影像… 42%");
+    expect(driveUploadLabel(-5)).toBe("正在准备影像… 0%");
+    expect(driveUploadLabel(500)).toBe("正在准备影像… 100%");
   });
 
   it("formats inference counters exactly as (done/total)", () => {
