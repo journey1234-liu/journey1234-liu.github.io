@@ -1,5 +1,5 @@
 {
-  "apiBase": "https://premium-reasoning-geo-ontario.trycloudflare.com",
+  "apiBase": "https://statistical-paper-sas-march.trycloudflare.com",
   "challengeUrl": "https://journey1234-liu.github.io/atm26/",
   "maxFileSizeMB": 500,
   "maxFiles": 20,
@@ -8,5 +8,5 @@
     ".nii.gz",
     ".mha"
   ],
-  "updatedAt": "2026-12-06T11:52:01+00:00"
+  "updatedAt": "2026-12-07T03:01:33+00:00"
 }
