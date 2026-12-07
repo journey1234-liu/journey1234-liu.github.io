@@ -237,7 +237,7 @@ async function mount(): Promise<void> {
   const challengeUrl =
     safeHttpUrl(config.challengeUrl) ?? DEFAULT_CHALLENGE_URL;
 
-  document.title = "气道树建模";
+  document.title = "AI呼吸专家";
   app.innerHTML = renderApp(config, challengeUrl);
 
   for (const track of SERVICE_TRACKS) {
