@@ -8,7 +8,8 @@ was retired on 2026-12-07.
 
 The page is laid out as an editorial single column:
 
-- **hero** — the name and the one-line promise (“打造「AI呼吸专家」，为重大呼吸疾病防控构建「数字底座」”);
+- **hero** — a dark lung-artwork band (`img/hero-background.webp`) with the white
+  name and the one-line promise (“打造「AI呼吸专家」，为重大呼吸疾病防控构建「数字底座」”);
 - **two function cards** — 二值气道建模 (binary mask) and 多类气道建模
   (multi-class labels), each with a description, its clinical significance, the
   accepted formats, and its own upload → progress → log → download workflow;

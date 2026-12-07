@@ -250,12 +250,13 @@ function renderApp(config: ServiceConfig): string {
   const tracks = SERVICE_TRACKS.map((track) =>
     renderTrackCard(track, apiAvailable),
   ).join("");
+  const heroStyle = `--hero-image: url('${resolveAsset("img/hero-background.webp")}')`;
 
   return `
     <a class="skip-link" href="#main">跳至主要内容</a>
 
     <main id="main" class="page" tabindex="-1">
-      <section class="hero" aria-labelledby="service-page-title">
+      <section class="hero" aria-labelledby="service-page-title" style="${heroStyle}">
         <h1 id="service-page-title" lang="zh-CN">${escapeHtml(SITE.title)}</h1>
         <p class="hero-sub">${escapeHtml(SITE.subtitle)}</p>
       </section>
