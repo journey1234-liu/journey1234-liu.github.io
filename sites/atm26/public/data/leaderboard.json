@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-18T05:54:41+00:00",
+  "generated_at": "2026-12-07T19:05:07+00:00",
   "ranking_policy": {
     "method": "mean rank across metrics; ties use average rank",
     "submission_selection": "latest approved successful submission per team and track"
@@ -2852,12 +2852,30 @@
                 "sequence_edit": 1.0
               },
               "metrics": {
+                "frame_accuracy": 0.8053291823093124,
+                "frame_macro_f1": 0.5886524345093549,
+                "segment_f1_50": 0.484484520450857,
+                "sequence_edit": 0.4415885227503673
+              },
+              "rank": 1.0,
+              "submission_timestamp": "2026-12-07T18:38:00+00:00",
+              "team_display_name": "Organizers_romiqi_"
+            },
+            {
+              "mean_rank": 2.0,
+              "metric_ranks": {
+                "frame_accuracy": 2.0,
+                "frame_macro_f1": 2.0,
+                "segment_f1_50": 2.0,
+                "sequence_edit": 2.0
+              },
+              "metrics": {
                 "frame_accuracy": 0.3554772151512377,
                 "frame_macro_f1": 0.4614391356991456,
                 "segment_f1_50": 0.15973326394263312,
                 "sequence_edit": 0.13380970882145346
               },
-              "rank": 1.0,
+              "rank": 2.0,
               "submission_timestamp": "2026-11-15T04:08:43+00:00",
               "team_display_name": "Organizers(kkdls19)"
             }
