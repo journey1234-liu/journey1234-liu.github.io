@@ -18,8 +18,6 @@ import {
 import { CHECK_ICON, ERROR_ICON } from "./icons";
 import {
   MILESTONES,
-  milestonesFor,
-  type StorageMode,
   milestoneStatuses,
   type JobLogEntry,
   type JobSnapshot,
@@ -87,8 +85,6 @@ interface CardElements {
   resultSummary: HTMLElement;
   download: HTMLAnchorElement;
   newAnalysis: HTMLButtonElement;
-  driveLink: HTMLAnchorElement;
-  driveNoteText: HTMLElement;
 }
 
 function errorText(error: unknown): string {
@@ -150,7 +146,6 @@ export class TrackController {
   private lastActiveState: JobState = "uploading";
   private lastAppliedRank = -1;
   private lastMilestoneKey = "";
-  private storage: StorageMode = "server";
   private lastLogKey = "";
   private lastAnnouncedState: JobState | null = null;
 
@@ -197,8 +192,6 @@ export class TrackController {
       resultSummary: byRole(root, "result-summary"),
       download: byRole(root, "download"),
       newAnalysis: byRole(root, "new-analysis"),
-      driveLink: byRole(root, "drive-link"),
-      driveNoteText: byRole(root, "drive-note-text"),
     };
 
     this.els.upload.addEventListener("click", this.handleUploadClick);
@@ -540,7 +533,6 @@ export class TrackController {
     const rank = STATE_ORDER[snapshot.state];
     if (rank < this.lastAppliedRank) return;
     this.lastAppliedRank = rank;
-    this.storage = snapshot.storage;
 
     this.renderMilestones(
       milestoneStatuses(snapshot.state, this.lastActiveState),
@@ -580,7 +572,7 @@ export class TrackController {
       return;
     }
     if (state === "queued") {
-      this.announce("Waiting for a free GPU slot.");
+      this.announce("Waiting for a free slot.");
       return;
     }
     if (state === "uploading") {
@@ -595,11 +587,11 @@ export class TrackController {
   }
 
   private renderMilestones(statuses: MilestoneStatus[]): void {
-    const key = `${this.storage}|${statuses.join("|")}`;
+    const key = statuses.join("|");
     if (key === this.lastMilestoneKey) return;
     this.lastMilestoneKey = key;
 
-    const items = milestonesFor(this.storage).map((milestone, index) => {
+    const items = MILESTONES.map((milestone, index) => {
       const status = statuses[index] ?? "pending";
       const item = document.createElement("li");
       item.className = `milestone-item is-${status}`;
@@ -742,23 +734,6 @@ export class TrackController {
       this.els.download.hidden = true;
     }
 
-    const storedInDrive = Boolean(result?.drive_url || result?.folder_url);
-    this.els.driveNoteText.textContent = storedInDrive
-      ? "Results are stored in Google Drive."
-      : "Results are stored on the evaluation server.";
-
-    const folderUrl = safeHttpUrl(
-      result?.folder_url,
-      fallbackDownload || undefined,
-    );
-    if (folderUrl) {
-      this.els.driveLink.href = folderUrl;
-      this.els.driveLink.hidden = false;
-    } else {
-      this.els.driveLink.removeAttribute("href");
-      this.els.driveLink.hidden = true;
-    }
-
     this.syncControls();
     this.renderSelectedFiles();
     this.announce(
@@ -871,8 +846,6 @@ export class TrackController {
     this.els.resultSummary.textContent = "";
     this.els.download.removeAttribute("href");
     this.els.download.hidden = true;
-    this.els.driveLink.removeAttribute("href");
-    this.els.driveLink.hidden = true;
 
     this.announce("Ready for a new CT upload.");
     this.syncControls();

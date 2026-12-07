@@ -4,16 +4,10 @@ export const SITE = {
   title: "ATM26 Service",
   headerLink: "Challenge site",
   kicker: "ATM26 Evaluation Service",
-  subtitle: "Run the ATM26 top-1 airway models on your own CT scans.",
-  lede:
-    "Track 1 predicts a binary airway mask, while Track 2 predicts branch-wise anatomical labels. Your scans are processed on the challenge's evaluation server using the winning teams' docker containers, and the results are delivered as a ZIP.",
+  subtitle: "Airway analysis from chest CT.",
   fullTitle: "ATM26 — Airway Tree Modeling 2026",
   organizer: "Institute of Medical Robotics, Shanghai Jiao Tong University",
   footerNote: "ATM26 Service — Airway Tree Modeling 2026",
-  serviceKicker: "Service",
-  serviceTitle: "Airway analysis service",
-  serviceIntro:
-    "Choose a track and upload one or more chest CT scans. Each scan is processed on the evaluation server and returned as a .mha prediction inside a ZIP.",
 } as const;
 
 export interface ServiceTrack {
@@ -52,4 +46,5 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
   },
 ];
 
-export const IO_LINE = "Input: .nii / .nii.gz / .mha CT — Output: .mha";
+export const INPUT_TAG = "Input .nii · .nii.gz · .mha";
+export const OUTPUT_TAG = "Output .mha";

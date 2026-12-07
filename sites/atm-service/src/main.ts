@@ -6,7 +6,13 @@ import {
   loadServiceConfig,
   type ServiceConfig,
 } from "./config";
-import { IO_LINE, SERVICE_TRACKS, SITE, type ServiceTrack } from "./content";
+import {
+  INPUT_TAG,
+  OUTPUT_TAG,
+  SERVICE_TRACKS,
+  SITE,
+  type ServiceTrack,
+} from "./content";
 import { DOWNLOAD_ICON } from "./icons";
 import { TrackController } from "./trackController";
 import { safeHttpUrl } from "./url";
@@ -31,7 +37,8 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
       data-track-card="${track.id}"
       aria-labelledby="track-${track.id}-title"
     >
-      <div class="task-card-cover service-track-cover">
+      <div class="service-track-cover">
+        <span class="service-track-badge" aria-hidden="true">${track.number}</span>
         <img
           class="service-track-figure"
           src="${escapeHtml(resolveAsset(track.figure))}"
@@ -39,15 +46,16 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
           loading="lazy"
           decoding="async"
         />
-        <span class="service-track-badge" aria-hidden="true">${track.number}</span>
-        <span class="task-card-cover-caption" aria-hidden="true">Track ${track.number} · CT service</span>
       </div>
 
-      <div class="task-card-body service-track-body">
+      <div class="service-track-body">
         <div class="task-card-kicker">${escapeHtml(track.kicker)}</div>
         <h3 id="track-${track.id}-title">${escapeHtml(track.title)}</h3>
         <p class="service-track-description">${escapeHtml(track.description)}</p>
-        <p class="service-track-io">${escapeHtml(IO_LINE)}</p>
+        <div class="service-track-tags">
+          <span class="tag">${escapeHtml(INPUT_TAG)}</span>
+          <span class="tag">${escapeHtml(OUTPUT_TAG)}</span>
+        </div>
 
         <button
           type="button"
@@ -97,11 +105,11 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
 
         <section class="job-status" data-role="job-status" aria-labelledby="track-${track.id}-status-heading" hidden>
           <div class="job-status-head">
-            <h4 id="track-${track.id}-status-heading">Processing timeline</h4>
+            <h4 id="track-${track.id}-status-heading">Progress</h4>
             <span class="connection-note" data-role="connection" role="status" aria-live="polite" hidden></span>
           </div>
           <ol class="milestone-list" data-role="milestones" aria-label="Processing milestones"></ol>
-          <p class="queue-note" data-role="queue-note" data-state="queued" hidden>Waiting for a free GPU slot…</p>
+          <p class="queue-note" data-role="queue-note" data-state="queued" hidden>Waiting for a free slot…</p>
 
           <div class="inference-progress" data-role="inference" hidden>
             <p class="inference-title">Inference progress</p>
@@ -123,7 +131,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
 
           <div class="job-log-panel">
             <div class="job-log-head">
-              <span>Server log</span>
+              <span>Activity</span>
               <span data-role="log-count">0 entries</span>
             </div>
             <div
@@ -158,10 +166,6 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
               Start a new analysis
             </button>
           </div>
-          <p class="drive-note">
-            <span data-role="drive-note-text">Results are stored in Google Drive.</span>
-            <a data-role="drive-link" target="_blank" rel="noopener noreferrer" hidden>Open the results folder</a>
-          </p>
         </section>
       </div>
     </article>`;
@@ -178,7 +182,12 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="${escapeHtml(base)}">ATM26 Service</a>
+        <a class="brand" href="${escapeHtml(base)}">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6.5"/><path d="M12 9.5 8.5 12.6"/><path d="M12 9.5l3.5 3.1"/><path d="M8.5 12.6v3.2"/><path d="M15.5 12.6v3.2"/><path d="M8.5 12.6 7 15.4"/><path d="M15.5 12.6 17 15.4"/></svg>
+          </span>
+          <span>${escapeHtml(SITE.title)}</span>
+        </a>
         <nav class="nav" aria-label="Primary">
           <a class="nav-item" href="${escapeHtml(challengeUrl)}">${escapeHtml(SITE.headerLink)}</a>
         </nav>
@@ -187,16 +196,15 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
 
     <main id="main" class="site-main" tabindex="-1">
       <section class="hero service-hero" aria-labelledby="service-page-title">
-        <div class="section-kicker">${escapeHtml(SITE.kicker)}</div>
-        <h1 id="service-page-title">ATM26 Service</h1>
+        <span class="hero-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v6.7"/><path d="M12 9.2 8.2 12.4"/><path d="M12 9.2l3.8 3.2"/><path d="M8.2 12.4v3.3"/><path d="M15.8 12.4v3.3"/><path d="M8.2 12.4 6.6 15.3"/><path d="M15.8 12.4l1.6 2.9"/></svg>
+        </span>
+        <h1 id="service-page-title">${escapeHtml(SITE.title)}</h1>
         <p class="subtitle">${escapeHtml(SITE.subtitle)}</p>
-        <p class="lede">${escapeHtml(SITE.lede)}</p>
       </section>
 
-      <section class="panel service-panel" aria-labelledby="service-heading">
-        <div class="section-kicker">${escapeHtml(SITE.serviceKicker)}</div>
-        <h2 id="service-heading">${escapeHtml(SITE.serviceTitle)}</h2>
-        <p class="service-intro">${escapeHtml(SITE.serviceIntro)}</p>
+      <section class="service-panel" aria-labelledby="service-heading">
+        <h2 id="service-heading" class="visually-hidden">Service</h2>
         <p class="service-config-notice" id="service-config-notice"${apiAvailable ? " hidden" : ""}>
           The service endpoint is not configured yet.
         </p>
@@ -223,7 +231,7 @@ async function mount(): Promise<void> {
   const challengeUrl =
     safeHttpUrl(config.challengeUrl) ?? DEFAULT_CHALLENGE_URL;
 
-  document.title = "ATM26 Service — Run the top-1 airway models on your CT";
+  document.title = "ATM26 Service — Airway analysis from chest CT";
   app.innerHTML = renderApp(config, challengeUrl);
 
   for (const track of SERVICE_TRACKS) {
