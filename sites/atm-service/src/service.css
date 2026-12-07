@@ -95,7 +95,7 @@ img {
 
 /* Shell ------------------------------------------------------------------- */
 .page {
-  width: min(100% - 2.5rem, 1180px);
+  width: min(100% - 2.5rem, 940px);
   margin-inline: auto;
   padding: 3.4rem 0 4.5rem;
 }
@@ -930,8 +930,7 @@ img {
 
 /* Intro card -------------------------------------------------------------- */
 .intro {
-  max-width: 940px;
-  margin: 3.2rem auto 0;
+  margin-top: 3.2rem;
   padding: 2.1rem 2.3rem 2.2rem;
   border: 1px solid var(--panel-line);
   border-radius: var(--radius);
@@ -999,8 +998,7 @@ img {
 
 /* Network band ------------------------------------------------------------ */
 .network {
-  max-width: 940px;
-  margin: 2.6rem auto 0;
+  margin-top: 2.6rem;
   padding-top: 2.2rem;
   border-top: 1px solid var(--line-soft);
 }
@@ -1076,8 +1074,7 @@ img {
 
 /* Upcoming capability panels --------------------------------------------- */
 .upcoming {
-  max-width: 940px;
-  margin: 3rem auto 0;
+  margin-top: 3rem;
 }
 
 .upcoming-title {
@@ -1157,7 +1154,7 @@ img {
 
 @media (max-width: 900px) {
   .page {
-    width: min(100% - 2rem, 1180px);
+    width: min(100% - 2rem, 940px);
   }
 
   .intro {
@@ -1171,7 +1168,7 @@ img {
 
 @media (max-width: 640px) {
   .page {
-    width: min(100% - 1.6rem, 1180px);
+    width: min(100% - 1.6rem, 940px);
     padding: 2.4rem 0 3.2rem;
   }
 
