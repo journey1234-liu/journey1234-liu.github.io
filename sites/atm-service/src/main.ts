@@ -1,6 +1,6 @@
 import "./styles.css";
 import "./service.css";
-import { currentBase } from "./basePath";
+import { currentBase, resolveAsset } from "./basePath";
 import {
   DEFAULT_CHALLENGE_URL,
   loadServiceConfig,
@@ -31,9 +31,16 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
       data-track-card="${track.id}"
       aria-labelledby="track-${track.id}-title"
     >
-      <div class="task-card-cover service-track-cover" aria-hidden="true">
-        <span class="task-card-cover-number">${track.number}</span>
-        <span class="task-card-cover-caption">Track ${track.number} · CT service</span>
+      <div class="task-card-cover service-track-cover">
+        <img
+          class="service-track-figure"
+          src="${escapeHtml(resolveAsset(track.figure))}"
+          alt="${escapeHtml(track.figureAlt)}"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="service-track-badge" aria-hidden="true">${track.number}</span>
+        <span class="task-card-cover-caption" aria-hidden="true">Track ${track.number} · CT service</span>
       </div>
 
       <div class="task-card-body service-track-body">

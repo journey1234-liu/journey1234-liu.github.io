@@ -22,6 +22,9 @@ export interface ServiceTrack {
   kicker: string;
   title: string;
   description: string;
+  /** Track figure (3D render, transparent background) shown on the card. */
+  figure: string;
+  figureAlt: string;
 }
 
 export const SERVICE_TRACKS: ServiceTrack[] = [
@@ -32,6 +35,9 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
     title: "Binary Airway Modeling",
     description:
       "Segment the complete airway tree from the trachea to the distal branches as a single binary mask.",
+    figure: "img/tasks/airway-binary.webp",
+    figureAlt:
+      "3D rendering of the segmented airway tree as a single binary mask",
   },
   {
     id: 2,
@@ -40,6 +46,9 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
     title: "Branch-wise Airway Anatomical Labeling",
     description:
       "Assign anatomical labels to airway branches across the track's branch-wise label scheme.",
+    figure: "img/tasks/airway-multiclass.webp",
+    figureAlt:
+      "3D rendering of the airway tree with each branch assigned an anatomical label",
   },
 ];
 

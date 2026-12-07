@@ -46,11 +46,40 @@
 }
 
 .service-track-cover {
-  min-height: 164px;
+  min-height: 216px;
+  padding: 1.1rem 0 1.7rem;
 }
 
-.service-track-cover .task-card-cover-number {
-  font-size: 5.5rem;
+.service-track-figure {
+  position: relative;
+  z-index: 1;
+  height: 196px;
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+}
+
+.service-track-badge {
+  position: absolute;
+  z-index: 2;
+  top: 0.8rem;
+  left: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.task-card--track-2 .service-track-badge {
+  background: #6d4bb3;
 }
 
 .task-card--track-2 .service-track-cover {
@@ -716,11 +745,11 @@
   }
 
   .service-track-cover {
-    min-height: 140px;
+    min-height: 168px;
   }
 
-  .service-track-cover .task-card-cover-number {
-    font-size: 4.75rem;
+  .service-track-figure {
+    height: 148px;
   }
 
   .job-log {
