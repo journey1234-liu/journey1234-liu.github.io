@@ -1,8 +1,10 @@
 # ATM26 Service website
 
-A self-contained Vite + TypeScript single-page app for the ATM26 airway analysis
-service. It is deployed as a GitHub Pages project site at
-`https://journey1234-liu.github.io/atm-service/` (Vite base `/atm-service/`).
+A self-contained Vite + TypeScript single-page app for the airway analysis
+service at `https://www.atm-services.com.cn/atm-service/` (Vite base
+`/atm-service/`).  It is built from this directory and deployed to the Aliyun
+ECS; the old GitHub Pages copy under `journey1234-liu.github.io/atm-service/`
+was retired on 2026-12-07.
 
 The page has one panel and two independent track workflows:
 
@@ -26,6 +28,17 @@ npm run preview
 
 The source requires Node 22 (`.nvmrc`). Build output goes to `dist/` with the
 base path from `VITE_BASE_PATH`, defaulting to `/atm-service/`.
+
+## Deployment
+
+```bash
+npm run build
+rsync -a --delete --exclude data -e "ssh -i ~/.ssh/atm26_sg_ecs_ed25519" \
+  dist/ root@47.84.229.237:/var/www/atm-service/
+```
+
+`data/` is excluded: the deployed `service-config.json` carries the production
+API origin and must not be overwritten by the committed development copy.
 
 ## Runtime configuration
 
