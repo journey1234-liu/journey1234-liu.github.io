@@ -70,7 +70,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
           data-role="file-input"
           type="file"
           multiple
-          accept=".nii,.nii.gz,.mha"
+          accept=".nii,.nii.gz,.gz,.mha,application/gzip,application/x-gzip"
           tabindex="-1"
           aria-hidden="true"
           hidden
