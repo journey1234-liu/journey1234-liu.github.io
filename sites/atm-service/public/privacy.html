@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATM26 Service — Privacy Policy</title>
+    <meta
+      name="description"
+      content="Privacy policy for the ATM26 airway analysis service: what is uploaded, where it is stored, how long it is kept, and who can access it."
+    />
+    <link rel="canonical" href="https://journey1234-liu.github.io/atm-service/privacy.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a41034'/%3E%3Cpath d='M9 23 16 9l7 14' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <style>
+      :root { --primary:#a41034; --text:#1f2328; --muted:#6b7280; --border:#e5e7eb; --bg:#fafafa; --surface:#fff; }
+      * { box-sizing:border-box; }
+      body { margin:0; font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+      a { color:var(--primary); }
+      header { background:var(--surface); border-bottom:1px solid var(--border); }
+      .header-inner { max-width:1120px; margin:0 auto; padding:.75rem 1.5rem; display:flex; align-items:center; gap:1.25rem; }
+      .brand { color:var(--primary); font-weight:800; font-size:1.3rem; text-decoration:none; margin-right:auto; }
+      .nav a { color:var(--muted); text-decoration:none; padding:.4rem .75rem; }
+      .nav a:hover { color:var(--primary); }
+      main { max-width:820px; margin:2rem auto 3rem; padding:0 1.5rem; }
+      .panel { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:2rem; box-shadow:0 1px 3px rgba(16,24,40,.08); }
+      h1 { margin:0 0 .25rem; font-size:2rem; }
+      .updated { color:var(--muted); margin:0 0 1.5rem; }
+      h2 { font-size:1.15rem; margin:1.75rem 0 .5rem; }
+      ul { padding-left:1.25rem; }
+      footer { max-width:820px; margin:0 auto 3rem; padding:0 1.5rem; color:var(--muted); font-size:.9rem; text-align:center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand" href="./">ATM26 Service</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./">Service</a>
+          <a href="./terms.html">Terms</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <article class="panel">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Effective 7 December 2026</p>
+
+        <p>
+          ATM26 Service (“the service”) is operated by the ATM26 organizing team at the
+          Institute of Medical Robotics, Shanghai Jiao Tong University. This page explains
+          what happens to a computed tomography (CT) volume uploaded through
+          <a href="./">journey1234-liu.github.io/atm-service</a>.
+        </p>
+
+        <h2>What you upload</h2>
+        <p>
+          Only the CT volumes you select in your browser. Accepted formats are
+          <code>.nii</code>, <code>.nii.gz</code> and <code>.mha</code>. The service does not ask
+          for an account, a name, or an email address.
+        </p>
+
+        <h2>Where the data goes</h2>
+        <ul>
+          <li>The files are transferred to the challenge's evaluation server and copied to a
+            Google Drive folder operated by the ATM26 organizing team.</li>
+          <li>They are processed by the two winning ATM26 docker containers to produce a
+            prediction mask for each volume.</li>
+          <li>The prediction is packed into a ZIP archive, stored in the same Google Drive
+            area, and offered to you through a download link.</li>
+        </ul>
+
+        <h2>Who can access it</h2>
+        <p>
+          The organizing team. The result ZIP is made readable by anyone who holds its link;
+          the link is only shown to the browser session that submitted the job, but it is not
+          secret beyond that. Uploaded CT volumes are not shared publicly.
+        </p>
+
+        <h2>How long it is kept</h2>
+        <p>
+          Job folders are deleted automatically after seven days. Intermediate working copies
+          on the evaluation server are removed by the same retention sweep.
+        </p>
+
+        <h2>What we do not do</h2>
+        <ul>
+          <li>No analytics, advertising, cookies, or third-party trackers are used on this site.</li>
+          <li>No data is used to train models or shared with anyone outside the organizing team.</li>
+          <li>No attempt is made to re-identify scans. You are responsible for uploading only
+            data you are allowed to share, and for removing identifiers where required.</li>
+        </ul>
+
+        <h2>Medical disclaimer</h2>
+        <p>
+          The service is a research tool. Its output is not a medical device, not a diagnosis,
+          and must not be used for clinical decision-making.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions or deletion requests:
+          <a href="mailto:IMR-ATM22@outlook.com">IMR-ATM22@outlook.com</a>.
+        </p>
+      </article>
+    </main>
+    <footer>
+      <p>Institute of Medical Robotics, Shanghai Jiao Tong University — ATM26 Service</p>
+    </footer>
+  </body>
+</html>

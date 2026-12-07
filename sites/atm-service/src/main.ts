@@ -200,6 +200,11 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
     <footer class="site-footer">
       <p>${escapeHtml(SITE.organizer)}</p>
       <p class="muted">${escapeHtml(SITE.footerNote)}</p>
+      <p class="muted footer-legal">
+        <a href="${escapeHtml(base)}privacy.html">Privacy policy</a>
+        <span aria-hidden="true"> · </span>
+        <a href="${escapeHtml(base)}terms.html">Terms of use</a>
+      </p>
     </footer>`;
 }
 
