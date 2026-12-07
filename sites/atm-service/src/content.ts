@@ -75,7 +75,7 @@ export const INTRO = {
 /** Lead-in above the collaborator strip, followed by the logo marquee. */
 export const NETWORK = {
   lead:
-    "AI 呼吸专家所依赖的 ATM22 & ATM26 挑战赛基准，已经被广泛地使用在各个国际顶尖高校、三甲医院、科研机构与产业伙伴的临床与科研工作中，累计超过 1,500 位合作者共同参与建设与推进。合作机构如下。",
+    "AI 呼吸专家所依赖的 ATM22 & ATM26 挑战赛基准，已经被广泛地使用在各个国际顶尖高校、三甲医院、科研机构与产业伙伴的临床与科研工作中，累计超过 1,500 家合作机构共同参与建设与推进：",
   marqueeLabel: "合作机构",
 } as const;
 
