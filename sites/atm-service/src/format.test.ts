@@ -5,6 +5,7 @@ import {
   driveUploadLabel,
   formatBytes,
   formatLogTimestamp,
+  formatWaitTime,
   inferenceCount,
   uploadLabel,
 } from "./format";
@@ -68,5 +69,13 @@ describe("percent clamping", () => {
 
   it("falls back to the raw timestamp when it cannot be parsed", () => {
     expect(formatLogTimestamp("not-a-date")).toBe("not-a-date");
+  });
+
+  it("describes the waiting time in whole minutes", () => {
+    expect(formatWaitTime(null)).toBe("不到 1 分钟");
+    expect(formatWaitTime(10)).toBe("不到 1 分钟");
+    expect(formatWaitTime(180)).toBe("约 3 分钟");
+    expect(formatWaitTime(5400)).toBe("约 1 小时 30 分钟");
+    expect(formatWaitTime(7200)).toBe("约 2 小时");
   });
 });

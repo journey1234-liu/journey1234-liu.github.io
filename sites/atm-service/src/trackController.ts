@@ -13,6 +13,7 @@ import {
   driveUploadLabel,
   formatBytes,
   formatLogTimestamp,
+  formatWaitTime,
   inferenceCount,
   uploadLabel,
 } from "./format";
@@ -79,6 +80,9 @@ interface CardElements {
   inferenceCountValue: HTMLElement;
   inferenceCurrent: HTMLElement;
   connection: HTMLElement;
+  logPanel: HTMLElement;
+  logToggle: HTMLButtonElement;
+  logLatest: HTMLElement;
   log: HTMLElement;
   logCount: HTMLElement;
   jobError: HTMLElement;
@@ -189,6 +193,9 @@ export class TrackController {
       inferenceCountValue: byRole(root, "inference-count"),
       inferenceCurrent: byRole(root, "inference-current"),
       connection: byRole(root, "connection"),
+      logPanel: byRole(root, "log-panel"),
+      logToggle: byRole(root, "log-toggle"),
+      logLatest: byRole(root, "log-latest"),
       log: byRole(root, "log"),
       logCount: byRole(root, "log-count"),
       jobError: byRole(root, "job-error"),
@@ -206,6 +213,7 @@ export class TrackController {
     this.els.clear.addEventListener("click", this.handleClear);
     this.els.retry.addEventListener("click", this.handleRetry);
     this.els.newAnalysis.addEventListener("click", this.handleRetry);
+    this.els.logToggle.addEventListener("click", this.toggleLog);
 
     if (!this.apiAvailable) {
       this.els.upload.title = "服务接口尚未配置。";
@@ -348,7 +356,9 @@ export class TrackController {
       snapshot.state === "created" ||
       snapshot.state === "queued" ||
       snapshot.state === "uploading";
-    if (!preFetch) {
+    // Once the job is durably stored and waiting for a GPU slot, the storage
+    // bar is finished; the queue note takes over from here.
+    if (!preFetch || snapshot.queue?.waiting) {
       this.els.uploadProgress.hidden = true;
       return;
     }
@@ -373,6 +383,65 @@ export class TrackController {
 
   private setQueueNote(visible: boolean): void {
     this.els.queueNote.hidden = !visible;
+  }
+
+  /** Collapsed: only the newest line in the header. Expanded: the whole run. */
+  private toggleLog = (): void => {
+    const expanded = this.els.logPanel.dataset.expanded !== "true";
+    this.els.logPanel.dataset.expanded = expanded ? "true" : "false";
+    this.els.logToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    if (expanded) {
+      this.els.log.scrollTop = this.els.log.scrollHeight;
+    }
+  };
+
+  private setLogLatest(entry: JobLogEntry | null): void {
+    if (!entry) {
+      delete this.els.logLatest.dataset.level;
+      this.els.logLatest.textContent = "等待服务器响应…";
+      this.els.logLatest.removeAttribute("title");
+      return;
+    }
+    this.els.logLatest.dataset.level = entry.level;
+    this.els.logLatest.textContent = entry.message;
+    const time = formatLogTimestamp(entry.ts);
+    this.els.logLatest.title = time ? `${time} ${entry.message}` : entry.message;
+  }
+
+  /** Render the waiting-queue state: position, slot occupancy and rough wait. */
+  private renderQueue(snapshot: JobSnapshot): void {
+    const queue = snapshot.queue;
+    if (!queue || !queue.waiting) {
+      this.setQueueNote(false);
+      return;
+    }
+
+    const parts: HTMLElement[] = [];
+    const label = document.createElement("span");
+    label.className = "queue-note-strong";
+    label.textContent = "排队中";
+    parts.push(label);
+
+    const ahead = Math.max(0, queue.ahead);
+    const position = document.createElement("span");
+    position.textContent =
+      ahead > 0 ? `前方还有 ${ahead} 个任务` : "下一个任务即开始";
+    parts.push(position);
+
+    if (queue.capacity > 0) {
+      const slots = document.createElement("span");
+      slots.textContent = `算力 ${queue.capacity} 卡 · 当前占用 ${queue.busy}`;
+      parts.push(slots);
+    }
+
+    if (queue.eta_seconds !== null && queue.ahead > 0) {
+      const eta = document.createElement("span");
+      eta.textContent = `预计等待${formatWaitTime(queue.eta_seconds)}`;
+      parts.push(eta);
+    }
+
+    this.els.queueNote.replaceChildren(...parts);
+    this.els.queueNote.hidden = false;
   }
 
   private startMonitoring(jobId: string, submittedState: JobState | null): void {
@@ -548,7 +617,7 @@ export class TrackController {
       this.lastActiveState = snapshot.state;
     }
 
-    this.setQueueNote(snapshot.state === "queued");
+    this.renderQueue(snapshot);
     this.updateUploadBarForSnapshot(snapshot);
     this.renderLog(snapshot.log);
     this.renderInference(snapshot);
@@ -675,6 +744,7 @@ export class TrackController {
       empty.textContent = "等待服务器响应…";
       this.els.log.replaceChildren(empty);
       this.els.logCount.textContent = "0 条";
+      this.setLogLatest(null);
       return;
     }
 
@@ -700,6 +770,7 @@ export class TrackController {
 
     this.els.log.replaceChildren(...rows);
     this.els.logCount.textContent = `${latest.length} 条`;
+    this.setLogLatest(latest[latest.length - 1]);
     this.els.log.scrollTop = this.els.log.scrollHeight;
   }
 
@@ -844,6 +915,7 @@ export class TrackController {
     this.els.inferenceCurrent.hidden = true;
     this.els.log.replaceChildren();
     this.els.logCount.textContent = "0 条";
+    this.setLogLatest(null);
     this.els.connection.textContent = "";
     this.els.connection.hidden = true;
 
@@ -890,6 +962,11 @@ export class TrackController {
         if (snapshot.state === "done") {
           this.terminal = true;
           this.active = false;
+          // Keep the run history visible after a reload: the milestones are all
+          // done and the log still explains how the job got there.
+          this.els.jobStatus.hidden = false;
+          this.renderMilestones(milestoneStatuses("done", "done"));
+          this.renderLog(snapshot.log);
           this.showCompletion(snapshot);
           this.syncControls();
           this.announce("已恢复此前完成的分析任务。");

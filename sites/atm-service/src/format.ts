@@ -61,3 +61,15 @@ export function formatLogTimestamp(timestamp: string): string {
   const pad = (part: number): string => String(part).padStart(2, "0");
   return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
+
+/** Human-friendly waiting time for the queue note. */
+export function formatWaitTime(seconds: number | null): string {
+  if (seconds === null || !Number.isFinite(seconds) || seconds < 60) {
+    return "不到 1 分钟";
+  }
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `约 ${minutes} 分钟`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest > 0 ? `约 ${hours} 小时 ${rest} 分钟` : `约 ${hours} 小时`;
+}

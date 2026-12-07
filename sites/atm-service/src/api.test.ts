@@ -41,6 +41,68 @@ describe("job snapshot parsing", () => {
   });
 });
 
+describe("waiting-queue parsing", () => {
+  const base = {
+    job_id: "job-42",
+    track: 1,
+    state: "queued",
+    created_at: "2026-12-06T12:00:00Z",
+    files: [],
+    upload: { received_bytes: 0, total_bytes: 0, percent: 0 },
+    drive_upload: null,
+    inference: null,
+    log: [],
+    result: null,
+    error: null,
+  };
+
+  it("keeps the slot position and capacity while waiting", () => {
+    const snapshot = parseJobSnapshot({
+      ...base,
+      queue: {
+        waiting: true,
+        position: 3,
+        ahead: 2,
+        queued_total: 3,
+        busy: 8,
+        capacity: 8,
+        eta_seconds: 180,
+      },
+    });
+
+    expect(snapshot?.queue).toEqual({
+      waiting: true,
+      position: 3,
+      ahead: 2,
+      queued_total: 3,
+      busy: 8,
+      capacity: 8,
+      eta_seconds: 180,
+    });
+  });
+
+  it("treats a non-waiting queue as idle", () => {
+    const snapshot = parseJobSnapshot({
+      ...base,
+      state: "inferring",
+      queue: { waiting: false, position: 0, ahead: 0, capacity: 8 },
+    });
+
+    expect(snapshot?.queue).toBeNull();
+  });
+
+  it("discards malformed queue values", () => {
+    const snapshot = parseJobSnapshot({
+      ...base,
+      queue: { waiting: true, position: "x", ahead: -4, busy: 2, capacity: 8 },
+    });
+
+    expect(snapshot?.queue?.position).toBeNull();
+    expect(snapshot?.queue?.ahead).toBe(0);
+    expect(snapshot?.queue?.eta_seconds).toBeNull();
+  });
+});
+
 describe("backend error details", () => {
   it("surfaces a 400 detail verbatim", async () => {
     const fetchMock = vi.fn(async () =>

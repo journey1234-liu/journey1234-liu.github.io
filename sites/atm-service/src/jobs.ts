@@ -50,6 +50,21 @@ export interface JobResult {
   folder_url?: string;
 }
 
+/**
+ * Waiting-queue status. `null` unless the job is actually waiting for a
+ * compute slot (a job whose images are still being stored is not queued).
+ */
+export interface JobQueueStatus {
+  waiting: boolean;
+  /** 1-based position among waiting jobs; null when not waiting. */
+  position: number | null;
+  ahead: number;
+  queued_total: number;
+  busy: number;
+  capacity: number;
+  eta_seconds: number | null;
+}
+
 export interface JobSnapshot {
   job_id: string;
   track: 1 | 2;
@@ -59,6 +74,7 @@ export interface JobSnapshot {
   upload: JobProgress;
   drive_upload: JobProgress | null;
   inference: JobInferenceProgress | null;
+  queue: JobQueueStatus | null;
   log: JobLogEntry[];
   result: JobResult | null;
   error: string | null;

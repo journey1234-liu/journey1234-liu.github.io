@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  DEFAULT_CHALLENGE_URL,
-  DEFAULT_SERVICE_CONFIG,
-  parseServiceConfig,
-} from "./config";
+import { DEFAULT_SERVICE_CONFIG, parseServiceConfig } from "./config";
 
 describe("runtime service configuration", () => {
   it("uses safe defaults when configuration is absent or malformed", () => {
@@ -12,7 +8,6 @@ describe("runtime service configuration", () => {
       expect(config.apiBase).toBe("");
       expect(config.maxFileSizeMB).toBe(500);
       expect(config.maxFiles).toBe(20);
-      expect(config.challengeUrl).toBe(DEFAULT_CHALLENGE_URL);
     }
     expect(DEFAULT_SERVICE_CONFIG.apiBase).toBe("");
   });
@@ -20,7 +15,6 @@ describe("runtime service configuration", () => {
   it("reads the documented fields and normalises the API base", () => {
     const config = parseServiceConfig({
       apiBase: "  https://example.trycloudflare.com///  ",
-      challengeUrl: "https://journey1234-liu.github.io/atm26/",
       maxFileSizeMB: 250,
       maxFiles: 5,
       accept: [".NII", ".nii.gz", ".MHA"],

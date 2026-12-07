@@ -1,12 +1,6 @@
 {
-  "apiBase": "https://houston-instructions-adequate-teenage.trycloudflare.com",
-  "challengeUrl": "https://journey1234-liu.github.io/atm26/",
+  "apiBase": "",
   "maxFileSizeMB": 500,
   "maxFiles": 20,
-  "accept": [
-    ".nii",
-    ".nii.gz",
-    ".mha"
-  ],
-  "updatedAt": "2026-12-07T03:28:50+00:00"
+  "accept": [".nii", ".nii.gz", ".mha"]
 }

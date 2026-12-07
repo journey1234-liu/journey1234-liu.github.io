@@ -5,6 +5,7 @@ import type {
   JobLogEntry,
   JobLogLevel,
   JobProgress,
+  JobQueueStatus,
   JobResult,
   JobSnapshot,
   JobState,
@@ -115,6 +116,29 @@ function normalizeLogEntry(value: unknown): JobLogEntry | null {
   };
 }
 
+function nullableInteger(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.max(0, Math.trunc(value))
+    : null;
+}
+
+function normalizeQueue(value: unknown): JobQueueStatus | null {
+  if (!isRecord(value) || value.waiting !== true) return null;
+  const position = nullableInteger(value.position);
+  return {
+    waiting: true,
+    position,
+    ahead: nonNegativeInteger(value.ahead),
+    queued_total: nonNegativeInteger(value.queued_total),
+    busy: nonNegativeInteger(value.busy),
+    capacity: nonNegativeInteger(value.capacity),
+    eta_seconds:
+      typeof value.eta_seconds === "number" && Number.isFinite(value.eta_seconds)
+        ? Math.max(0, Math.trunc(value.eta_seconds))
+        : null,
+  };
+}
+
 function normalizeResult(value: unknown): JobResult | null {
   if (!isRecord(value)) return null;
   return {
@@ -160,6 +184,7 @@ export function parseJobSnapshot(value: unknown): JobSnapshot | null {
       ? normalizeProgress(value.drive_upload)
       : null,
     inference: normalizeInference(value.inference),
+    queue: normalizeQueue(value.queue),
     log,
     result: normalizeResult(value.result),
     error: typeof value.error === "string" && value.error ? value.error : null,

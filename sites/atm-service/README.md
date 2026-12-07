@@ -1,4 +1,4 @@
-# ATM26 Service website
+# AI呼吸专家 service website
 
 A self-contained Vite + TypeScript single-page app for the airway analysis
 service at `https://www.atm-services.com.cn/atm-service/` (Vite base
@@ -6,15 +6,35 @@ service at `https://www.atm-services.com.cn/atm-service/` (Vite base
 ECS; the old GitHub Pages copy under `journey1234-liu.github.io/atm-service/`
 was retired on 2026-12-07.
 
-The page has one panel and two independent track workflows:
+The page is laid out as an editorial single column:
 
-1. Binary Airway Modeling
-2. Branch-wise Airway Anatomical Labeling
+- **hero** — the name and the one-line promise (“基于胸部 CT 的气道树自动分析”);
+- **two function cards** — 二值气道建模 (binary mask) and 多类气道建模
+  (multi-class labels), each with a description, its clinical significance, the
+  accepted formats, and its own upload → progress → log → download workflow;
+- **简介 (intro)** — the digital-lung narrative plus three highlights;
+- **合作机构 strip** — an auto-scrolling marquee of collaborating institutions.
 
-Each workflow accepts `.nii`, `.nii.gz`, and `.mha` chest CT scans, uploads them
+Each function accepts `.nii`, `.nii.gz`, and `.mha` chest CT scans, uploads them
 sequentially with XHR byte progress, submits the job, tracks the server over SSE
 (with a 3-second polling fallback), and offers the resulting ZIP when the job
 completes.
+
+### Run log
+
+The run log is collapsed by default and shows only the newest line next to the
+“运行日志” label, so an idle card stays compact. Clicking the header expands the
+full server log (the same list the service has always shown); the toggle is a
+real button with `aria-expanded`/`aria-controls`, and the latest line keeps the
+severity colour of its entry.
+
+### Waiting queue
+
+When the backend reports `queue` on a job snapshot (the job is waiting for one of
+the 8 GPU slots), the card shows a queue banner above the milestones: position
+(“前方还有 N 个任务”), slot occupancy (“算力 8 卡 · 当前占用 M”) and, when the
+backend can estimate it, the expected wait. The server also appends queue lines
+to the run log as the position changes.
 
 ## Commands
 
@@ -54,7 +74,6 @@ at page load, resolved against the Vite base path. Edit
 ```json
 {
   "apiBase": "https://example.trycloudflare.com",
-  "challengeUrl": "https://journey1234-liu.github.io/atm26/",
   "maxFileSizeMB": 500,
   "maxFiles": 20,
   "accept": [".nii", ".nii.gz", ".mha"]
@@ -64,7 +83,6 @@ at page load, resolved against the Vite base path. Edit
 - `apiBase`: API origin (no trailing slash needed). While empty — which is the
   committed placeholder — upload buttons are disabled and the page shows
   “The service endpoint is not configured yet.”
-- `challengeUrl`: header destination for “Challenge site”.
 - `maxFileSizeMB` / `maxFiles`: enforced client-side per upload.
 - `accept`: informational; the UI accepts the three documented CT extensions.
 
@@ -78,10 +96,11 @@ deployed static host without rebuilding if the base URL stays unchanged.
 - `POST /api/jobs`
 - `PUT /api/jobs/{job_id}/files/{index}?name=...` (raw bytes, sequential)
 - `POST /api/jobs/{job_id}/submit`
-- `GET /api/jobs/{job_id}` (polling fallback every 3 s)
+- `GET /api/jobs/{job_id}` (polling fallback every 3 s; carries `queue` while waiting)
 - `GET /api/jobs/{job_id}/events` (SSE, `event: update` snapshots)
 - `GET /api/jobs/{job_id}/download`
 
 The queued GPU wait and the reused upload bar for the Google Drive copy are
 handled without treating them as errors; backend `detail` strings from intake
-failures are shown verbatim.
+failures are shown verbatim. The `queue` object is parsed defensively: a missing
+or malformed value simply hides the queue banner.

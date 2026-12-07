@@ -1,11 +1,7 @@
 import { resolveAsset } from "./basePath";
 
-/** Default link used by the header when runtime configuration is unavailable. */
-export const DEFAULT_CHALLENGE_URL = "https://journey1234-liu.github.io/atm26/";
-
 export interface ServiceConfig {
   apiBase: string;
-  challengeUrl: string;
   maxFileSizeMB: number;
   maxFiles: number;
   accept: string[];
@@ -13,7 +9,6 @@ export interface ServiceConfig {
 
 export const DEFAULT_SERVICE_CONFIG: ServiceConfig = {
   apiBase: "",
-  challengeUrl: DEFAULT_CHALLENGE_URL,
   maxFileSizeMB: 500,
   maxFiles: 20,
   accept: [".nii", ".nii.gz", ".mha"],
@@ -57,10 +52,6 @@ export function parseServiceConfig(raw: unknown): ServiceConfig {
 
   return {
     apiBase: normalizeApiBase(record.apiBase),
-    challengeUrl:
-      typeof record.challengeUrl === "string" && record.challengeUrl.trim()
-        ? record.challengeUrl.trim()
-        : DEFAULT_CHALLENGE_URL,
     maxFileSizeMB: positiveNumber(
       record.maxFileSizeMB,
       DEFAULT_SERVICE_CONFIG.maxFileSizeMB,

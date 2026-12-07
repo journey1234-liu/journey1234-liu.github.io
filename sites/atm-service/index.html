@@ -6,30 +6,22 @@
     <title>AI呼吸专家</title>
     <meta
       name="description"
-      content="上传胸部 CT，完成二值气道分割与分支级解剖命名，结果以 ZIP 下载。"
+      content="上传胸部 CT，完成二值气道建模与多类气道建模，结果以 ZIP 下载。"
     />
     <link rel="canonical" href="https://www.atm-services.com.cn/atm-service/" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a41034'/%3E%3Cpath d='M9 23 16 9l7 14' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316365c'/%3E%3Cpath d='M9 23 16 9l7 14' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
   </head>
   <body>
     <div id="app">
-      <header class="site-header">
-        <div class="header-inner">
-          <a class="brand" href="/atm-service/">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6.5"/><path d="M12 9.5 8.5 12.6"/><path d="M12 9.5l3.5 3.1"/><path d="M8.5 12.6v3.2"/><path d="M15.5 12.6v3.2"/><path d="M8.5 12.6 7 15.4"/><path d="M15.5 12.6 17 15.4"/></svg>
-            </span>
-            <span lang="zh-CN">AI呼吸专家</span>
-          </a>
-        </div>
-      </header>
-      <main>
-        <h1 lang="zh-CN">AI呼吸专家</h1>
-        <p>基于胸部 CT 的气道树自动分析。</p>
-        <p>本交互页面需要启用 JavaScript。</p>
+      <main class="page">
+        <section class="hero">
+          <h1 lang="zh-CN">AI呼吸专家</h1>
+          <p class="hero-sub">基于胸部 CT 的气道树自动分析。</p>
+        </section>
+        <p class="service-config-notice">本交互页面需要启用 JavaScript。</p>
       </main>
     </div>
     <script type="module" src="/src/main.ts"></script>
