@@ -1093,7 +1093,7 @@ img {
 }
 
 .feature-card {
-  padding: 1.05rem 1.15rem 1.15rem;
+  padding: 0.95rem 1.15rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
@@ -1123,13 +1123,6 @@ img {
   color: #8a7a58;
   font-size: 0.64rem;
   letter-spacing: 0.04em;
-}
-
-.feature-card p {
-  margin: 0.55rem 0 0;
-  color: #6f6a60;
-  font-size: 0.78rem;
-  line-height: 1.8;
 }
 
 /* Responsive -------------------------------------------------------------- */

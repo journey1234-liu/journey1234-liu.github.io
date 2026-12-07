@@ -208,7 +208,6 @@ function renderUpcomingCard(feature: UpcomingFeature): string {
               <h3>${escapeHtml(feature.title)}</h3>
               <span class="feature-status">${escapeHtml(feature.status)}</span>
             </div>
-            <p>${escapeHtml(feature.description)}</p>
           </article>`;
 }
 

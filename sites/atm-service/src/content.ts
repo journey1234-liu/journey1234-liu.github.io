@@ -92,21 +92,10 @@ export const NETWORK = {
  */
 export interface UpcomingFeature {
   title: string;
-  description: string;
   status: string;
 }
 
 export const UPCOMING: readonly UpcomingFeature[] = [
-  {
-    title: "数字肺数据平台",
-    description:
-      "统一管理数字肺模型、影像与标注数据，支持按病种与队列检索、批量导出与版本追溯。",
-    status: "即将上线",
-  },
-  {
-    title: "重症肺炎演化",
-    description:
-      "对齐同一患者的多期 CT，追踪肺部病变随时间的演化轨迹，为重症肺炎的病程评估提供结构化视图。",
-    status: "即将上线",
-  },
+  { title: "数字肺数据平台", status: "即将上线" },
+  { title: "重症肺炎演化", status: "即将上线" },
 ];
