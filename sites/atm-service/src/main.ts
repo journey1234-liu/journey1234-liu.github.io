@@ -1,11 +1,7 @@
 import "./styles.css";
 import "./service.css";
 import { currentBase, resolveAsset } from "./basePath";
-import {
-  DEFAULT_CHALLENGE_URL,
-  loadServiceConfig,
-  type ServiceConfig,
-} from "./config";
+import { loadServiceConfig, type ServiceConfig } from "./config";
 import {
   INPUT_TAG,
   OUTPUT_TAG,
@@ -15,7 +11,6 @@ import {
 } from "./content";
 import { DOWNLOAD_ICON } from "./icons";
 import { TrackController } from "./trackController";
-import { safeHttpUrl } from "./url";
 
 function escapeHtml(value: string): string {
   return value
@@ -65,7 +60,6 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
       </div>
 
       <div class="service-track-body">
-        <div class="task-card-kicker">${escapeHtml(track.kicker)}</div>
         <h3 id="track-${track.id}-title">${escapeHtml(track.title)}</h3>
         <p class="service-track-description">${escapeHtml(track.description)}</p>
         <div class="service-track-tags">
@@ -187,7 +181,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
     </article>`;
 }
 
-function renderApp(config: ServiceConfig, challengeUrl: string): string {
+function renderApp(config: ServiceConfig): string {
   const apiAvailable = config.apiBase.length > 0;
   const base = currentBase();
   const tracks = SERVICE_TRACKS.map((track) =>
@@ -204,9 +198,6 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
           </span>
           <span lang="zh-CN">${escapeHtml(SITE.title)}</span>
         </a>
-        <nav class="nav" aria-label="主导航">
-          <a class="nav-item" href="${escapeHtml(challengeUrl)}">${escapeHtml(SITE.headerLink)}</a>
-        </nav>
       </div>
     </header>
 
@@ -234,11 +225,9 @@ async function mount(): Promise<void> {
   if (!app) return;
 
   const config = await loadServiceConfig();
-  const challengeUrl =
-    safeHttpUrl(config.challengeUrl) ?? DEFAULT_CHALLENGE_URL;
 
   document.title = "AI呼吸专家";
-  app.innerHTML = renderApp(config, challengeUrl);
+  app.innerHTML = renderApp(config);
 
   for (const track of SERVICE_TRACKS) {
     const root = app.querySelector<HTMLElement>(

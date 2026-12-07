@@ -2,8 +2,6 @@
 
 export const SITE = {
   title: "AI呼吸专家",
-  headerLink: "挑战赛主页",
-  kicker: "ATM26 评测服务",
   subtitle: "基于胸部 CT 的气道树自动分析。",
   fullTitle: "ATM26 — AI呼吸专家 2026",
 } as const;
@@ -11,7 +9,6 @@ export const SITE = {
 export interface ServiceTrack {
   id: 1 | 2;
   number: string;
-  kicker: string;
   title: string;
   description: string;
   /** Input figure: the three-axis CT cube (transparent background). */
@@ -26,7 +23,6 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
   {
     id: 1,
     number: "1",
-    kicker: "赛道 1 · CT",
     title: "二值气道建模",
     description:
       "将气管至远端支气管的完整气道树分割为单一的二值掩膜。",
@@ -39,7 +35,6 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
   {
     id: 2,
     number: "2",
-    kicker: "赛道 2 · CT",
     title: "分支级气道解剖命名",
     description:
       "按分支为气道树分配解剖标签，覆盖该赛道的分支级命名体系。",
