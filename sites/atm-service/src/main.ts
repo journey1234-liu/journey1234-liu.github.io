@@ -146,7 +146,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
         </section>
 
         <section class="job-error-card" data-role="job-error" role="alert" aria-labelledby="track-${track.id}-error-heading" hidden>
-          <h4 id="track-${track.id}-error-heading">Analysis failed</h4>
+          <h4 id="track-${track.id}-error-heading" data-role="error-heading">Analysis failed</h4>
           <p data-role="error-message"></p>
           <button type="button" class="button button-secondary" data-role="retry">Try again</button>
         </section>

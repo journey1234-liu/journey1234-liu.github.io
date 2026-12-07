@@ -1,4 +1,5 @@
 import {
+  ApiError,
   parseJobSnapshot,
   ServiceApi,
   uploadJobFile,
@@ -16,6 +17,7 @@ import {
   uploadLabel,
 } from "./format";
 import { CHECK_ICON, ERROR_ICON } from "./icons";
+import { clearJob, loadJob, saveJob } from "./jobStorage";
 import {
   MILESTONES,
   milestoneStatuses,
@@ -32,8 +34,9 @@ const MONITOR_LIMIT_MS = 30 * 60 * 1000;
 
 const STATE_ORDER: Record<JobState, number> = {
   created: 0,
-  // The backend may report the Google Drive copy as either `uploading` or
-  // `queued` while the job waits for a GPU, so both share the pre-fetch rank.
+  // The backend may report the background copy as either `uploading` or
+  // `queued` while the job waits for a processing slot, so both share the
+  // pre-fetch rank.
   queued: 1,
   uploading: 1,
   fetching: 2,
@@ -80,6 +83,7 @@ interface CardElements {
   logCount: HTMLElement;
   jobError: HTMLElement;
   errorMessage: HTMLElement;
+  errorHeading: HTMLElement;
   retry: HTMLButtonElement;
   complete: HTMLElement;
   resultSummary: HTMLElement;
@@ -153,6 +157,8 @@ export class TrackController {
   private pollTimer: ReturnType<typeof setTimeout> | null = null;
   private polling = false;
   private monitorDeadline = 0;
+  /** File names/sizes of a job restored from storage (no File objects). */
+  private restoredFiles: Array<{ name: string; size: number }> = [];
 
   constructor(root: HTMLElement, track: ServiceTrack, config: ServiceConfig) {
     this.track = track;
@@ -186,6 +192,7 @@ export class TrackController {
       log: byRole(root, "log"),
       logCount: byRole(root, "log-count"),
       jobError: byRole(root, "job-error"),
+      errorHeading: byRole(root, "error-heading"),
       errorMessage: byRole(root, "error-message"),
       retry: byRole(root, "retry"),
       complete: byRole(root, "complete"),
@@ -204,6 +211,7 @@ export class TrackController {
       this.els.upload.title = "The service endpoint is not configured yet.";
     }
     this.syncControls();
+    this.restoreStoredJob();
   }
 
   private handleUploadClick = (): void => {
@@ -294,6 +302,7 @@ export class TrackController {
         files.map((file) => ({ name: file.name, size: file.size })),
       );
       this.jobId = jobId;
+      saveJob(this.track.id, jobId);
 
       let uploadedBytes = 0;
       for (let index = 0; index < files.length; index += 1) {
@@ -742,6 +751,7 @@ export class TrackController {
   }
 
   private showServerError(snapshot: JobSnapshot): void {
+    this.els.errorHeading.textContent = "Analysis failed";
     const message =
       snapshot.error?.trim() ||
       "The evaluation server reported an error while processing this job.";
@@ -805,7 +815,9 @@ export class TrackController {
     this.terminal = true;
     this.active = false;
     this.files = [];
+    this.restoredFiles = [];
     this.jobId = null;
+    clearJob(this.track.id);
     this.lastActiveState = "uploading";
     this.lastAppliedRank = -1;
     this.lastMilestoneKey = "";
@@ -840,6 +852,7 @@ export class TrackController {
     this.els.connection.hidden = true;
 
     this.els.jobError.hidden = true;
+    this.els.errorHeading.textContent = "Analysis failed";
     this.els.errorMessage.textContent = "";
     this.els.complete.hidden = true;
     this.els.resultSummary.hidden = true;
@@ -852,9 +865,90 @@ export class TrackController {
     if (focusUpload) this.els.upload.focus();
   }
 
+  /** Re-attach to the last job of this track after a page reload. */
+  private restoreStoredJob(): void {
+    if (!this.apiAvailable) return;
+    const stored = loadJob(this.track.id);
+    if (!stored) return;
+
+    void this.api
+      .fetchSnapshot(stored.jobId)
+      .then((snapshot) => {
+        if (this.active || this.jobId) return;
+
+        if (snapshot.state === "created" || snapshot.state === "uploading") {
+          // The browser upload was interrupted by the reload; that server-side
+          // job can never start, so forget it and ask for the files again.
+          clearJob(this.track.id);
+          this.showInterruptedUpload();
+          return;
+        }
+
+        this.jobId = snapshot.job_id;
+        this.restoredFiles = snapshot.files.map((file) => ({
+          name: file.name,
+          size: file.size,
+        }));
+        this.renderSelectedFiles();
+
+        if (snapshot.state === "done") {
+          this.terminal = true;
+          this.active = false;
+          this.showCompletion(snapshot);
+          this.syncControls();
+          this.announce("Your finished analysis was restored.");
+          return;
+        }
+        if (snapshot.state === "error") {
+          this.terminal = true;
+          this.active = false;
+          this.showServerError(snapshot);
+          this.syncControls();
+          return;
+        }
+
+        this.active = true;
+        this.terminal = false;
+        this.lastAppliedRank = -1;
+        this.lastActiveState = "uploading";
+        this.lastAnnouncedState = null;
+        this.monitorDeadline = Date.now() + MONITOR_LIMIT_MS;
+        this.els.jobStatus.hidden = false;
+        this.els.uploadProgress.hidden = true;
+        this.els.connection.hidden = true;
+        this.els.jobError.hidden = true;
+        this.els.complete.hidden = true;
+        this.setQueueNote(snapshot.state === "queued");
+        this.applySnapshot(snapshot);
+        this.openEventStream(snapshot.job_id);
+        this.syncControls();
+        this.announce("Your running analysis was restored.");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof ApiError && error.status === 404) {
+          clearJob(this.track.id);
+        }
+      });
+  }
+
+  private showInterruptedUpload(): void {
+    this.terminal = true;
+    this.active = false;
+    this.jobId = null;
+    this.els.jobError.hidden = false;
+    this.els.errorHeading.textContent = "Upload interrupted";
+    this.els.errorMessage.textContent =
+      "Your previous upload was interrupted when the page was reloaded. Please select the files again.";
+    this.syncControls();
+    this.announce(
+      "The previous upload was interrupted. Please select the files again.",
+    );
+  }
+
   private handleClear = (): void => {
     if (this.active) return;
     this.files = [];
+    this.restoredFiles = [];
     this.renderSelectedFiles();
     this.els.fileError.textContent = "";
     this.els.fileError.hidden = true;
@@ -866,13 +960,25 @@ export class TrackController {
     this.resetForNewJob(true);
   };
 
+  private selectionCount(): number {
+    return this.files.length + this.restoredFiles.length;
+  }
+
   private renderSelectedFiles(): void {
-    const count = this.files.length;
+    const entries =
+      this.files.length > 0
+        ? this.files.map((file) => ({ name: file.name, size: file.size, file }))
+        : this.restoredFiles.map((file) => ({
+            name: file.name,
+            size: file.size,
+            file: null,
+          }));
+    const count = entries.length;
     this.els.selected.hidden = count === 0;
     this.els.fileCount.textContent = count > 0 ? `(${count})` : "";
     this.els.clear.disabled = this.active || count === 0;
 
-    const items = this.files.map((file, index) => {
+    const items = entries.map((entry, index) => {
       const item = document.createElement("li");
       item.className = "selected-file-item";
 
@@ -881,29 +987,34 @@ export class TrackController {
 
       const name = document.createElement("span");
       name.className = "selected-file-name";
-      name.textContent = file.name;
-      name.title = file.name;
+      name.textContent = entry.name;
+      name.title = entry.name;
 
       const size = document.createElement("span");
       size.className = "selected-file-size";
-      size.textContent = formatBytes(file.size);
+      size.textContent = formatBytes(entry.size);
 
       details.append(name, size);
+      item.append(details);
 
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "file-remove";
-      remove.textContent = "×";
-      remove.setAttribute("aria-label", `Remove ${file.name}`);
-      remove.disabled = this.active;
-      remove.addEventListener("click", () => {
-        if (this.active) return;
-        this.files = this.files.filter((_, fileIndex) => fileIndex !== index);
-        this.renderSelectedFiles();
-        this.announce(`Removed ${file.name}.`);
-      });
+      if (entry.file) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "file-remove";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", `Remove ${entry.name}`);
+        remove.disabled = this.active;
+        remove.addEventListener("click", () => {
+          if (this.active) return;
+          this.files = this.files.filter(
+            (_, fileIndex) => fileIndex !== index,
+          );
+          this.renderSelectedFiles();
+          this.announce(`Removed ${entry.name}.`);
+        });
+        item.append(remove);
+      }
 
-      item.append(details, remove);
       return item;
     });
 
@@ -929,7 +1040,7 @@ export class TrackController {
         : "";
     }
 
-    this.els.clear.disabled = this.active || this.files.length === 0;
+    this.els.clear.disabled = this.active || this.selectionCount() === 0;
     this.els.fileList
       .querySelectorAll<HTMLButtonElement>("button.file-remove")
       .forEach((button) => {

@@ -11,9 +11,12 @@ import type {
 } from "./jobs";
 
 export class ApiError extends Error {
-  constructor(message: string) {
+  readonly status: number | null;
+
+  constructor(message: string, status: number | null = null) {
     super(message);
     this.name = "ApiError";
+    this.status = status;
   }
 }
 
@@ -254,6 +257,7 @@ async function requestJson(url: string, options: RequestOptions = {}): Promise<u
       throw new ApiError(
         serverMessage ??
           `The evaluation server returned an error (HTTP ${response.status}).`,
+        response.status,
       );
     }
 
