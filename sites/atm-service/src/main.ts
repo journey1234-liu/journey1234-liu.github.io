@@ -204,10 +204,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
 function renderUpcomingCard(feature: UpcomingFeature): string {
   return `
           <article class="feature-card">
-            <div class="feature-head">
-              <h3>${escapeHtml(feature.title)}</h3>
-              <span class="feature-status">${escapeHtml(feature.status)}</span>
-            </div>
+            <h3>${escapeHtml(feature.title)}介绍</h3>
           </article>`;
 }
 
@@ -229,7 +226,6 @@ function renderIntro(): string {
       <section class="intro" id="about" aria-labelledby="intro-title">
         <div class="intro-inner">
           <h2 id="intro-title">${escapeHtml(INTRO.title)}</h2>
-          <p class="intro-lead">${escapeHtml(INTRO.lead)}</p>
           <div class="intro-body">${paragraphs}</div>
           <div class="intro-highlights">${highlights}
           </div>

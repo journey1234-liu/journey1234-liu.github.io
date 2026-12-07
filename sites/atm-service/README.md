@@ -8,14 +8,15 @@ was retired on 2026-12-07.
 
 The page is laid out as an editorial single column:
 
-- **hero** — the name and the one-line promise (“基于胸部 CT 的气道树自动分析”);
+- **hero** — the name and the one-line promise (“打造「AI呼吸专家」，为重大呼吸疾病防控构建「数字底座」”);
 - **two function cards** — 二值气道建模 (binary mask) and 多类气道建模
   (multi-class labels), each with a description, its clinical significance, the
   accepted formats, and its own upload → progress → log → download workflow;
-- **简介 (intro)** — the digital-lung narrative plus three highlights;
+- **简介 (intro)** — the digital-lung narrative plus two highlights (毫米级重建, 分支级解析);
 - **合作机构 strip** — an auto-scrolling marquee of collaborating institutions;
-- **更多能力** — placeholder panels for 数字肺数据平台 and 重症肺炎演化 (title,
-  one-line scope and a “即将上线” badge; deliberately no artwork and no links).
+- **更多能力** — placeholder panels for 数字肺数据平台 and 重症肺炎演化 (a
+  centred “<name>介绍” heading only; deliberately no artwork, no status badge
+  and no links).
 
 Each function accepts `.nii`, `.nii.gz`, and `.mha` chest CT scans, uploads them
 sequentially with XHR byte progress, submits the job, tracks the server over SSE

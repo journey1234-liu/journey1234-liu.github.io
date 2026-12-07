@@ -121,9 +121,11 @@ img {
 
 .hero-sub {
   margin: 0.15rem 0 0;
+  max-width: 36rem;
   color: #50627f;
   font-size: 0.93rem;
-  letter-spacing: 0.12em;
+  line-height: 1.75;
+  letter-spacing: 0.06em;
 }
 
 /* Functions --------------------------------------------------------------- */
@@ -938,19 +940,11 @@ img {
 }
 
 .intro h2 {
-  margin: 0;
+  margin: 0 0 1.5rem;
   color: var(--navy);
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-align: center;
-}
-
-.intro-lead {
-  margin: 0.4rem 0 1.5rem;
-  color: #7d7157;
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
   text-align: center;
 }
 
@@ -969,7 +963,7 @@ img {
 
 .intro-highlights {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.7rem;
   margin-top: 1.7rem;
 }
@@ -1093,17 +1087,10 @@ img {
 }
 
 .feature-card {
-  padding: 0.95rem 1.15rem;
+  padding: 1.2rem 1.15rem;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
-}
-
-.feature-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.6rem;
 }
 
 .feature-card h3 {
@@ -1112,17 +1099,7 @@ img {
   font-size: 0.96rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-}
-
-.feature-status {
-  flex: none;
-  padding: 0.1rem 0.5rem;
-  border: 1px solid var(--panel-line);
-  border-radius: 999px;
-  background: var(--panel);
-  color: #8a7a58;
-  font-size: 0.64rem;
-  letter-spacing: 0.04em;
+  text-align: center;
 }
 
 /* Responsive -------------------------------------------------------------- */
