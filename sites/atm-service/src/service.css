@@ -202,8 +202,8 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  height: 232px;
-  padding: 1.2rem;
+  height: 262px;
+  padding: 1rem 0.9rem 0.85rem;
   border-bottom: 1px solid #0a0e15;
   background: radial-gradient(120% 110% at 16% 0%, #1b2d49 0%, #0d1626 52%, #070c15 100%);
   overflow: hidden;
@@ -231,19 +231,73 @@ body {
   pointer-events: none;
 }
 
-.service-track-figure {
+.service-track-panes {
   position: relative;
   z-index: 1;
-  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+}
+
+.service-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.service-pane-tag {
+  color: rgba(230, 237, 247, 0.55);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.service-pane-input,
+.service-pane-output {
   width: auto;
-  max-width: 82%;
+  max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
   transition: transform 0.25s ease;
 }
 
-.service-track-card:hover .service-track-figure {
-  transform: scale(1.02);
+.service-pane-input {
+  height: 168px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+
+.service-pane-output {
+  height: 182px;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+}
+
+.service-track-card:hover .service-pane-input,
+.service-track-card:hover .service-pane-output {
+  transform: translateY(-2px);
+}
+
+.service-pane-arrow {
+  position: relative;
+  flex: 0 0 24px;
+  height: 1px;
+  background: rgba(230, 237, 247, 0.28);
+}
+
+.service-pane-arrow::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid rgba(230, 237, 247, 0.5);
+  border-right: 1px solid rgba(230, 237, 247, 0.5);
+  transform: rotate(45deg);
 }
 
 .service-track-badge {
@@ -885,11 +939,19 @@ body {
   }
 
   .service-track-cover {
-    height: 200px;
+    height: 214px;
   }
 
-  .service-track-figure {
-    height: 164px;
+  .service-pane-input {
+    height: 128px;
+  }
+
+  .service-pane-output {
+    height: 140px;
+  }
+
+  .service-pane-arrow {
+    flex-basis: 18px;
   }
 
   .job-log {

@@ -80,28 +80,28 @@ export interface Milestone {
 export const MILESTONES: readonly Milestone[] = [
   {
     state: "fetching",
-    title: "Fetching images",
-    detail: "The server is preparing your scans.",
+    title: "获取影像",
+    detail: "服务器正在准备您的影像。",
   },
   {
     state: "preparing",
-    title: "Preparing environment",
-    detail: "Setting up the processing environment.",
+    title: "准备环境",
+    detail: "正在初始化处理环境。",
   },
   {
     state: "inferring",
-    title: "Starting inference",
+    title: "开始推理",
     detail: "",
   },
   {
     state: "packing",
-    title: "Packing results",
+    title: "打包结果",
     detail: "",
   },
   {
     state: "uploading_results",
-    title: "Uploading results",
-    detail: "Packing the predictions into a ZIP archive.",
+    title: "上传结果",
+    detail: "正在将预测结果打包为 ZIP。",
   },
 ] as const;
 

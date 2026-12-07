@@ -2,10 +2,10 @@
 
 export const SITE = {
   title: "气道树建模",
-  headerLink: "Challenge site",
-  kicker: "ATM26 Evaluation Service",
-  subtitle: "Airway analysis from chest CT.",
-  fullTitle: "ATM26 — Airway Tree Modeling 2026",
+  headerLink: "挑战赛主页",
+  kicker: "ATM26 评测服务",
+  subtitle: "基于胸部 CT 的气道树自动分析。",
+  fullTitle: "ATM26 — 气道树建模 2026",
 } as const;
 
 export interface ServiceTrack {
@@ -14,7 +14,10 @@ export interface ServiceTrack {
   kicker: string;
   title: string;
   description: string;
-  /** Track figure (3D render, transparent background) shown on the card. */
+  /** Input figure: the three-axis CT cube (transparent background). */
+  inputFigure: string;
+  inputFigureAlt: string;
+  /** Output figure: the airway render (transparent background). */
   figure: string;
   figureAlt: string;
 }
@@ -23,26 +26,30 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
   {
     id: 1,
     number: "1",
-    kicker: "Track 1 · CT",
-    title: "Binary Airway Modeling",
+    kicker: "赛道 1 · CT",
+    title: "二值气道建模",
     description:
-      "Segment the complete airway tree from the trachea to the distal branches as a single binary mask.",
+      "将气管至远端支气管的完整气道树分割为单一的二值掩膜。",
+    inputFigure: "img/tasks/ct-volume-thumb.webp",
+    inputFigureAlt:
+      "胸部 CT 的轴位、冠状位与矢状位切片合成体数据的三轴视图",
     figure: "img/tasks/airway-binary.webp",
-    figureAlt:
-      "3D rendering of the segmented airway tree as a single binary mask",
+    figureAlt: "二值气道分割结果的三维渲染：整棵气道树的单一掩膜",
   },
   {
     id: 2,
     number: "2",
-    kicker: "Track 2 · CT",
-    title: "Branch-wise Airway Anatomical Labeling",
+    kicker: "赛道 2 · CT",
+    title: "分支级气道解剖命名",
     description:
-      "Assign anatomical labels to airway branches across the track's branch-wise label scheme.",
+      "按分支为气道树分配解剖标签，覆盖该赛道的分支级命名体系。",
+    inputFigure: "img/tasks/ct-volume-thumb.webp",
+    inputFigureAlt:
+      "胸部 CT 的轴位、冠状位与矢状位切片合成体数据的三轴视图",
     figure: "img/tasks/airway-multiclass.webp",
-    figureAlt:
-      "3D rendering of the airway tree with each branch assigned an anatomical label",
+    figureAlt: "分支级解剖命名的三维渲染：每个分支以不同颜色标注",
   },
 ];
 
-export const INPUT_TAG = "Input .nii · .nii.gz · .mha";
-export const OUTPUT_TAG = "Output .mha";
+export const INPUT_TAG = "输入 .nii · .nii.gz · .mha";
+export const OUTPUT_TAG = "输出 .mha";

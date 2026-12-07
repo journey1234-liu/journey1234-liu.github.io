@@ -69,7 +69,7 @@ export function validateSelection<T extends FileLike>(
     return {
       accepted: [],
       errors: [
-        `Too many scans selected: you chose ${files.length}, but the limit is ${limits.maxFiles} per job.`,
+        `选择过多：已选 ${files.length} 个，单次最多 ${limits.maxFiles} 个。`,
       ],
     };
   }
@@ -95,12 +95,12 @@ export function validateSelection<T extends FileLike>(
   const acceptedText = ACCEPTED_EXTENSIONS.join(" / ");
   if (unsupported.length > 0) {
     errors.push(
-      `Unsupported file type: ${nameList(unsupported)}. Only ${acceptedText} CT scans are allowed.`,
+      `不支持的文件类型：${nameList(unsupported)}。仅支持 ${acceptedText} 格式的 CT 影像。`,
     );
   }
   if (oversized.length > 0) {
     errors.push(
-      `File too large: ${oversized.join(", ")}. Each scan must be at most ${limits.maxFileSizeMB} MB.`,
+      `文件过大：${oversized.join(", ")}。单个影像不得超过 ${limits.maxFileSizeMB} MB。`,
     );
   }
 

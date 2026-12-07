@@ -221,11 +221,11 @@ async function requestJson(url: string, options: RequestOptions = {}): Promise<u
     } catch (error) {
       if (isAbortError(error)) {
         throw new ApiError(
-          "The evaluation server took too long to respond. Please try again.",
+          "服务器响应超时，请重试。",
         );
       }
       throw new ApiError(
-        "Could not reach the evaluation server. Check your connection and try again.",
+        "无法连接服务器，请检查网络后重试。",
       );
     }
 
@@ -235,11 +235,11 @@ async function requestJson(url: string, options: RequestOptions = {}): Promise<u
     } catch (error) {
       if (isAbortError(error)) {
         throw new ApiError(
-          "The evaluation server took too long to respond. Please try again.",
+          "服务器响应超时，请重试。",
         );
       }
       throw new ApiError(
-        "Could not read the evaluation server response. Please try again.",
+        "无法读取服务器响应，请重试。",
       );
     }
 
@@ -256,7 +256,7 @@ async function requestJson(url: string, options: RequestOptions = {}): Promise<u
       const serverMessage = bodyAsError(text);
       throw new ApiError(
         serverMessage ??
-          `The evaluation server returned an error (HTTP ${response.status}).`,
+          `服务器返回错误（HTTP ${response.status}）。`,
         response.status,
       );
     }
@@ -294,7 +294,7 @@ export class ServiceApi {
     });
 
     if (!isRecord(payload) || typeof payload.job_id !== "string" || !payload.job_id) {
-      throw new ApiError("The server did not return a valid job identifier.");
+      throw new ApiError("服务器未返回有效的任务编号。");
     }
     return payload.job_id;
   }
@@ -311,7 +311,7 @@ export class ServiceApi {
       { method: "POST", timeoutMs: 30_000 },
     );
     if (!isRecord(payload) || payload.ok !== true) {
-      throw new ApiError("The server could not start the analysis job.");
+      throw new ApiError("服务器无法启动分析任务。");
     }
     // The documented response is `{ ok: true, state: "queued" }`. Return the
     // state when present so the card can show the waiting line immediately;
@@ -329,7 +329,7 @@ export class ServiceApi {
     );
     const snapshot = parseJobSnapshot(payload);
     if (!snapshot) {
-      throw new ApiError("The server returned an invalid job update.");
+      throw new ApiError("服务器返回了无效的任务状态。");
     }
     return snapshot;
   }
@@ -374,8 +374,8 @@ export function uploadJobFile(
       reject(
         new ApiError(
           serverMessage
-            ? `Uploading “${file.name}” failed: ${serverMessage}`
-            : `Uploading “${file.name}” failed (HTTP ${xhr.status}).`,
+            ? `上传“${file.name}”失败：${serverMessage}`
+            : `上传“${file.name}”失败（HTTP ${xhr.status}）。`,
         ),
       );
     });
@@ -383,17 +383,17 @@ export function uploadJobFile(
     xhr.addEventListener("error", () => {
       reject(
         new ApiError(
-          `Could not upload “${file.name}”. Check your connection and try again.`,
+          `无法上传“${file.name}”，请检查网络后重试。`,
         ),
       );
     });
 
     xhr.addEventListener("abort", () => {
-      reject(new ApiError(`Uploading “${file.name}” was cancelled.`));
+      reject(new ApiError(`已取消上传“${file.name}”。`));
     });
 
     xhr.addEventListener("timeout", () => {
-      reject(new ApiError(`Uploading “${file.name}” timed out.`));
+      reject(new ApiError(`上传“${file.name}”超时。`));
     });
 
     xhr.send(file);

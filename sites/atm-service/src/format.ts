@@ -39,12 +39,12 @@ export function aggregatePercent(loadedBytes: number, totalBytes: number): numbe
 
 /** The exact upload label required by the service workflow. */
 export function uploadLabel(percent: number): string {
-  return `Uploading your CT scans… ${clampPercent(percent)}%`;
+  return `正在上传 CT 影像… ${clampPercent(percent)}%`;
 }
 
-/** The exact label used while the server copies inputs into Google Drive. */
+/** The label used while the server stores a copy of the inputs. */
 export function driveUploadLabel(percent: number): string {
-  return `Uploading to Google Drive… ${clampPercent(percent)}%`;
+  return `正在准备影像… ${clampPercent(percent)}%`;
 }
 
 /** Render an inference counter as `(done/total)`. */

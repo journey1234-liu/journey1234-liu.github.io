@@ -93,19 +93,19 @@ interface CardElements {
 
 function errorText(error: unknown): string {
   if (error instanceof Error && error.message.trim()) return error.message;
-  return "Something went wrong while preparing your analysis. Please try again.";
+  return "准备分析时出现问题，请重试。";
 }
 
 function statusLabel(status: MilestoneStatus): string {
   switch (status) {
     case "done":
-      return "Completed";
+      return "已完成";
     case "active":
-      return "In progress";
+      return "进行中";
     case "error":
-      return "Failed";
+      return "失败";
     default:
-      return "Not started";
+      return "未开始";
   }
 }
 
@@ -208,7 +208,7 @@ export class TrackController {
     this.els.newAnalysis.addEventListener("click", this.handleRetry);
 
     if (!this.apiAvailable) {
-      this.els.upload.title = "The service endpoint is not configured yet.";
+      this.els.upload.title = "服务接口尚未配置。";
     }
     this.syncControls();
     this.restoreStoredJob();
@@ -252,15 +252,14 @@ export class TrackController {
     if (this.files.length === 0) {
       this.announce(
         validation.errors.length > 0
-          ? "No valid CT scans were added. See the file error for details."
-          : "No CT scans were selected.",
+          ? "未添加有效的 CT 影像，请查看文件错误提示。"
+          : "未选择 CT 影像。",
       );
       return;
     }
 
-    const noun = this.files.length === 1 ? "scan" : "scans";
     this.announce(
-      `${this.files.length} ${noun} selected. Upload is starting automatically.`,
+      `已选择 ${this.files.length} 个影像，正在自动开始上传。`,
     );
     void this.startUpload();
   }
@@ -293,8 +292,7 @@ export class TrackController {
 
     const files = [...this.files];
     const totalBytes = files.reduce((total, file) => total + file.size, 0);
-    const noun = files.length === 1 ? "scan" : "scans";
-    this.announce(`Uploading ${files.length} ${noun} to the evaluation server.`);
+    this.announce(`正在上传 ${files.length} 个影像到服务器。`);
 
     try {
       const jobId = await this.api.createJob(
@@ -333,7 +331,7 @@ export class TrackController {
   private setUploadProgress(percent: number): void {
     const value = clampPercent(percent);
     this.els.uploadLabel.textContent = uploadLabel(value);
-    this.els.uploadBar.setAttribute("aria-label", "CT scan upload progress");
+    this.els.uploadBar.setAttribute("aria-label", "CT 影像上传进度");
     this.els.uploadBar.setAttribute("aria-valuenow", String(value));
     this.els.uploadBar.setAttribute("aria-valuetext", `${value}%`);
     this.els.uploadFill.style.width = `${value}%`;
@@ -367,7 +365,7 @@ export class TrackController {
     const value = clampPercent(percent);
     this.els.uploadProgress.hidden = false;
     this.els.uploadLabel.textContent = driveUploadLabel(value);
-    this.els.uploadBar.setAttribute("aria-label", "Google Drive upload progress");
+    this.els.uploadBar.setAttribute("aria-label", "影像准备进度");
     this.els.uploadBar.setAttribute("aria-valuenow", String(value));
     this.els.uploadBar.setAttribute("aria-valuetext", `${value}%`);
     this.els.uploadFill.style.width = `${value}%`;
@@ -391,10 +389,10 @@ export class TrackController {
     this.renderLog([]);
     this.lastAnnouncedState = submittedState;
     if (submittedState === "queued") {
-      this.announce("Upload complete. Waiting for a free GPU slot.");
+      this.announce("上传完成，正在等待空闲算力。");
     } else {
       this.announce(
-        "Upload complete. The evaluation server is preparing the job.",
+        "上传完成，服务器正在准备任务。",
       );
     }
     this.openEventStream(jobId);
@@ -407,7 +405,7 @@ export class TrackController {
       })
       .catch(() => {
         if (this.terminal || this.jobId !== jobId) return;
-        this.setConnection("Waiting for live updates…");
+        this.setConnection("正在等待实时更新…");
       });
   }
 
@@ -416,7 +414,7 @@ export class TrackController {
 
     if (typeof EventSource === "undefined") {
       this.startPolling(
-        "Live updates are unavailable; checking the job every 3 seconds.",
+        "实时更新不可用，每 3 秒检查一次任务状态。",
       );
       return;
     }
@@ -426,7 +424,7 @@ export class TrackController {
       source = new EventSource(this.api.eventsUrl(jobId));
     } catch {
       this.startPolling(
-        "Live updates are unavailable; checking the job every 3 seconds.",
+        "实时更新不可用，每 3 秒检查一次任务状态。",
       );
       return;
     }
@@ -450,7 +448,7 @@ export class TrackController {
       if (this.source !== source || this.terminal) return;
       this.closeEventStream();
       this.startPolling(
-        "Live updates disconnected; checking the job every 3 seconds.",
+        "实时更新已断开，每 3 秒检查一次任务状态。",
       );
     };
   }
@@ -512,14 +510,14 @@ export class TrackController {
         .then((snapshot) => {
           if (this.terminal || this.jobId !== jobId) return;
           this.setConnection(
-            "Live updates are unavailable; checking the job every 3 seconds.",
+            "实时更新不可用，每 3 秒检查一次任务状态。",
           );
           this.applySnapshot(snapshot);
         })
         .catch(() => {
           if (this.terminal || this.jobId !== jobId) return;
           this.setConnection(
-            "Connection interrupted — retrying every 3 seconds…",
+            "连接中断，每 3 秒重试…",
           );
         })
         .finally(() => {
@@ -576,22 +574,22 @@ export class TrackController {
     );
     if (index >= 0) {
       this.announce(
-        `Processing step ${index + 1} of ${MILESTONES.length}: ${MILESTONES[index].title}.`,
+        `处理步骤 ${index + 1} / ${MILESTONES.length}：${MILESTONES[index].title}。`,
       );
       return;
     }
     if (state === "queued") {
-      this.announce("Waiting for a free slot.");
+      this.announce("正在等待空闲算力。");
       return;
     }
     if (state === "uploading") {
       this.announce(
-        "The server is uploading your scans to Google Drive.",
+        "服务器正在准备您的影像。",
       );
       return;
     }
     if (state === "created") {
-      this.announce("The evaluation server has received your job.");
+      this.announce("服务器已收到您的任务。");
     }
   }
 
@@ -655,7 +653,7 @@ export class TrackController {
 
     const current = inference.current?.trim();
     if (current) {
-      this.els.inferenceCurrent.textContent = `Current scan: ${current}`;
+      this.els.inferenceCurrent.textContent = `当前影像：${current}`;
       this.els.inferenceCurrent.hidden = false;
     } else {
       this.els.inferenceCurrent.textContent = "";
@@ -674,9 +672,9 @@ export class TrackController {
     if (latest.length === 0) {
       const empty = document.createElement("p");
       empty.className = "job-log-empty";
-      empty.textContent = "Waiting for the evaluation server…";
+      empty.textContent = "等待服务器响应…";
       this.els.log.replaceChildren(empty);
-      this.els.logCount.textContent = "0 entries";
+      this.els.logCount.textContent = "0 条";
       return;
     }
 
@@ -701,9 +699,7 @@ export class TrackController {
     });
 
     this.els.log.replaceChildren(...rows);
-    this.els.logCount.textContent = `${latest.length} ${
-      latest.length === 1 ? "entry" : "entries"
-    }`;
+    this.els.logCount.textContent = `${latest.length} 条`;
     this.els.log.scrollTop = this.els.log.scrollHeight;
   }
 
@@ -725,7 +721,7 @@ export class TrackController {
       this.els.resultSummary.textContent = `${name}${size}`;
       this.els.resultSummary.hidden = false;
     } else {
-      this.els.resultSummary.textContent = "Your results ZIP is ready.";
+      this.els.resultSummary.textContent = "结果压缩包已就绪。";
       this.els.resultSummary.hidden = false;
     }
 
@@ -746,15 +742,15 @@ export class TrackController {
     this.syncControls();
     this.renderSelectedFiles();
     this.announce(
-      "Analysis complete. Your results ZIP is ready to download.",
+      "分析完成，结果压缩包可以下载了。",
     );
   }
 
   private showServerError(snapshot: JobSnapshot): void {
-    this.els.errorHeading.textContent = "Analysis failed";
+    this.els.errorHeading.textContent = "分析失败";
     const message =
       snapshot.error?.trim() ||
-      "The evaluation server reported an error while processing this job.";
+      "服务器在处理此任务时返回错误。";
     this.failJob(message, true);
   }
 
@@ -773,7 +769,7 @@ export class TrackController {
     this.lastAnnouncedState = "error";
     this.syncControls();
     this.renderSelectedFiles();
-    this.announce(`Analysis failed: ${message}`);
+    this.announce(`分析失败：${message}`);
   }
 
   private handleMonitorTimeout(): void {
@@ -782,7 +778,7 @@ export class TrackController {
       milestoneStatuses("error", this.lastActiveState),
     );
     this.failJob(
-      "The analysis is taking longer than 30 minutes, so live tracking has stopped. Please try again.",
+      "分析已超过 30 分钟，实时跟踪已停止，请重试。",
       true,
     );
   }
@@ -847,12 +843,12 @@ export class TrackController {
     this.els.inferenceCurrent.textContent = "";
     this.els.inferenceCurrent.hidden = true;
     this.els.log.replaceChildren();
-    this.els.logCount.textContent = "0 entries";
+    this.els.logCount.textContent = "0 条";
     this.els.connection.textContent = "";
     this.els.connection.hidden = true;
 
     this.els.jobError.hidden = true;
-    this.els.errorHeading.textContent = "Analysis failed";
+    this.els.errorHeading.textContent = "分析失败";
     this.els.errorMessage.textContent = "";
     this.els.complete.hidden = true;
     this.els.resultSummary.hidden = true;
@@ -860,7 +856,7 @@ export class TrackController {
     this.els.download.removeAttribute("href");
     this.els.download.hidden = true;
 
-    this.announce("Ready for a new CT upload.");
+    this.announce("已准备好接收新的 CT 上传。");
     this.syncControls();
     if (focusUpload) this.els.upload.focus();
   }
@@ -896,7 +892,7 @@ export class TrackController {
           this.active = false;
           this.showCompletion(snapshot);
           this.syncControls();
-          this.announce("Your finished analysis was restored.");
+          this.announce("已恢复此前完成的分析任务。");
           return;
         }
         if (snapshot.state === "error") {
@@ -922,7 +918,7 @@ export class TrackController {
         this.applySnapshot(snapshot);
         this.openEventStream(snapshot.job_id);
         this.syncControls();
-        this.announce("Your running analysis was restored.");
+        this.announce("已恢复正在运行的分析任务。");
       })
       .catch((error: unknown) => {
         if (error instanceof ApiError && error.status === 404) {
@@ -936,12 +932,12 @@ export class TrackController {
     this.active = false;
     this.jobId = null;
     this.els.jobError.hidden = false;
-    this.els.errorHeading.textContent = "Upload interrupted";
+    this.els.errorHeading.textContent = "上传中断";
     this.els.errorMessage.textContent =
-      "Your previous upload was interrupted when the page was reloaded. Please select the files again.";
+      "页面刷新导致上次上传中断，请重新选择文件。";
     this.syncControls();
     this.announce(
-      "The previous upload was interrupted. Please select the files again.",
+      "上次上传已中断，请重新选择文件。",
     );
   }
 
@@ -952,7 +948,7 @@ export class TrackController {
     this.renderSelectedFiles();
     this.els.fileError.textContent = "";
     this.els.fileError.hidden = true;
-    this.announce("Selected scans cleared.");
+    this.announce("已清除所选影像。");
     this.els.upload.focus();
   };
 
@@ -1002,7 +998,7 @@ export class TrackController {
         remove.type = "button";
         remove.className = "file-remove";
         remove.textContent = "×";
-        remove.setAttribute("aria-label", `Remove ${entry.name}`);
+        remove.setAttribute("aria-label", `移除 ${entry.name}`);
         remove.disabled = this.active;
         remove.addEventListener("click", () => {
           if (this.active) return;
@@ -1010,7 +1006,7 @@ export class TrackController {
             (_, fileIndex) => fileIndex !== index,
           );
           this.renderSelectedFiles();
-          this.announce(`Removed ${entry.name}.`);
+          this.announce(`已移除 ${entry.name}。`);
         });
         item.append(remove);
       }
@@ -1032,11 +1028,11 @@ export class TrackController {
         "aria-describedby",
         "service-config-notice",
       );
-      this.els.upload.title = "The service endpoint is not configured yet.";
+      this.els.upload.title = "服务接口尚未配置。";
     } else {
       this.els.upload.removeAttribute("aria-describedby");
       this.els.upload.title = this.active
-        ? "An analysis is already running on this track."
+        ? "此赛道已有分析任务正在运行。"
         : "";
     }
 

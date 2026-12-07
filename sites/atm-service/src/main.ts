@@ -39,13 +39,29 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
     >
       <div class="service-track-cover">
         <span class="service-track-badge" aria-hidden="true">${track.number}</span>
-        <img
-          class="service-track-figure"
-          src="${escapeHtml(resolveAsset(track.figure))}"
-          alt="${escapeHtml(track.figureAlt)}"
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="service-track-panes">
+          <figure class="service-pane">
+            <figcaption class="service-pane-tag">输入</figcaption>
+            <img
+              class="service-pane-input"
+              src="${escapeHtml(resolveAsset(track.inputFigure))}"
+              alt="${escapeHtml(track.inputFigureAlt)}"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <span class="service-pane-arrow" aria-hidden="true"></span>
+          <figure class="service-pane">
+            <figcaption class="service-pane-tag">输出</figcaption>
+            <img
+              class="service-pane-output"
+              src="${escapeHtml(resolveAsset(track.figure))}"
+              alt="${escapeHtml(track.figureAlt)}"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
       </div>
 
       <div class="service-track-body">
@@ -63,7 +79,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
           data-role="upload"
           aria-controls="track-${track.id}-input"
           ${uploadState}
-        >Upload CT</button>
+        >上传 CT</button>
         <input
           id="track-${track.id}-input"
           class="visually-hidden"
@@ -82,7 +98,7 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
             class="progress-track"
             data-role="upload-bar"
             role="progressbar"
-            aria-label="CT scan upload progress"
+            aria-label="CT 影像上传进度"
             aria-valuemin="0"
             aria-valuemax="100"
             aria-valuenow="0"
@@ -91,10 +107,10 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
 
         <div class="selected-files" data-role="selected" hidden>
           <div class="selected-files-head">
-            <span class="selected-files-title">Selected scans
+            <span class="selected-files-title">已选影像
               <span class="selected-files-count" data-role="file-count"></span>
             </span>
-            <button type="button" class="link-button" data-role="clear">Clear</button>
+            <button type="button" class="link-button" data-role="clear">清除</button>
           </div>
           <ul class="selected-file-list" data-role="file-list"></ul>
         </div>
@@ -105,20 +121,20 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
 
         <section class="job-status" data-role="job-status" aria-labelledby="track-${track.id}-status-heading" hidden>
           <div class="job-status-head">
-            <h4 id="track-${track.id}-status-heading">Progress</h4>
+            <h4 id="track-${track.id}-status-heading">处理进度</h4>
             <span class="connection-note" data-role="connection" role="status" aria-live="polite" hidden></span>
           </div>
-          <ol class="milestone-list" data-role="milestones" aria-label="Processing milestones"></ol>
-          <p class="queue-note" data-role="queue-note" data-state="queued" hidden>Waiting for a free slot…</p>
+          <ol class="milestone-list" data-role="milestones" aria-label="处理步骤"></ol>
+          <p class="queue-note" data-role="queue-note" data-state="queued" hidden>正在等待空闲算力…</p>
 
           <div class="inference-progress" data-role="inference" hidden>
-            <p class="inference-title">Inference progress</p>
+            <p class="inference-title">推理进度</p>
             <div class="inference-row">
               <div
                 class="progress-track"
                 data-role="inference-bar"
                 role="progressbar"
-                aria-label="Inference progress"
+                aria-label="推理进度"
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="0"
@@ -131,8 +147,8 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
 
           <div class="job-log-panel">
             <div class="job-log-head">
-              <span>Activity</span>
-              <span data-role="log-count">0 entries</span>
+              <span>运行日志</span>
+              <span data-role="log-count">0 条</span>
             </div>
             <div
               class="job-log"
@@ -140,30 +156,30 @@ function renderTrackCard(track: ServiceTrack, apiAvailable: boolean): string {
               role="log"
               aria-live="polite"
               aria-relevant="additions"
-              aria-label="Server log output"
+              aria-label="服务器运行日志"
             ></div>
           </div>
         </section>
 
         <section class="job-error-card" data-role="job-error" role="alert" aria-labelledby="track-${track.id}-error-heading" hidden>
-          <h4 id="track-${track.id}-error-heading" data-role="error-heading">Analysis failed</h4>
+          <h4 id="track-${track.id}-error-heading" data-role="error-heading">分析失败</h4>
           <p data-role="error-message"></p>
-          <button type="button" class="button button-secondary" data-role="retry">Try again</button>
+          <button type="button" class="button button-secondary" data-role="retry">重试</button>
         </section>
 
         <section class="job-complete" data-role="complete" aria-labelledby="track-${track.id}-complete-heading" hidden>
           <h4 id="track-${track.id}-complete-heading" class="analysis-complete">
             <span class="analysis-complete-icon" aria-hidden="true">✓</span>
-            <span>Analysis complete</span>
+            <span>分析完成</span>
           </h4>
           <p class="result-summary" data-role="result-summary" hidden></p>
           <div class="result-actions">
             <a class="button button-primary" data-role="download" hidden>
               <span class="button-icon" aria-hidden="true">${DOWNLOAD_ICON}</span>
-              Download results (.zip)
+              下载结果（.zip）
             </a>
             <button type="button" class="button button-secondary" data-role="new-analysis">
-              Start a new analysis
+              开始新的分析
             </button>
           </div>
         </section>
@@ -179,7 +195,7 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
   ).join("");
 
   return `
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">跳至主要内容</a>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="${escapeHtml(base)}">
@@ -188,7 +204,7 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
           </span>
           <span lang="zh-CN">${escapeHtml(SITE.title)}</span>
         </a>
-        <nav class="nav" aria-label="Primary">
+        <nav class="nav" aria-label="主导航">
           <a class="nav-item" href="${escapeHtml(challengeUrl)}">${escapeHtml(SITE.headerLink)}</a>
         </nav>
       </div>
@@ -204,9 +220,9 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
       </section>
 
       <section class="service-panel" aria-labelledby="service-heading">
-        <h2 id="service-heading" class="visually-hidden">Service</h2>
+        <h2 id="service-heading" class="visually-hidden">服务</h2>
         <p class="service-config-notice" id="service-config-notice"${apiAvailable ? " hidden" : ""}>
-          The service endpoint is not configured yet.
+          服务接口尚未配置。
         </p>
         <div class="service-track-grid">${tracks}</div>
       </section>
