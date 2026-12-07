@@ -1,13 +1,11 @@
 // Participant-facing copy for the single-page ATM26 service site.
 
 export const SITE = {
-  title: "ATM26 Service",
+  title: "气道树建模",
   headerLink: "Challenge site",
   kicker: "ATM26 Evaluation Service",
   subtitle: "Airway analysis from chest CT.",
   fullTitle: "ATM26 — Airway Tree Modeling 2026",
-  organizer: "Institute of Medical Robotics, Shanghai Jiao Tong University",
-  footerNote: "ATM26 Service — Airway Tree Modeling 2026",
 } as const;
 
 export interface ServiceTrack {

@@ -18,8 +18,10 @@
   --shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
   --shadow-md: 0 14px 40px rgba(24, 24, 27, 0.07);
   --radius: 16px;
-  --font: "Inter", "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
-  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --font: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
+  --serif: "Songti SC", "Noto Serif SC", "STSong", "SimSun", "Iowan Old Style",
+    "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
 }
 
 body {
@@ -202,17 +204,30 @@ body {
   place-items: center;
   height: 232px;
   padding: 1.2rem;
-  border-bottom: 1px solid #f1eee8;
-  background: linear-gradient(180deg, #fbfaf7 0%, #f5f3ee 100%);
+  border-bottom: 1px solid #0a0e15;
+  background: radial-gradient(120% 110% at 16% 0%, #1b2d49 0%, #0d1626 52%, #070c15 100%);
   overflow: hidden;
+}
+
+.service-track-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(90% 85% at 50% 42%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(90% 85% at 50% 42%, #000 0%, transparent 78%);
+  pointer-events: none;
 }
 
 .service-track-cover::after {
   content: "";
   position: absolute;
-  inset: auto 18% -55% 18%;
-  height: 60%;
-  background: radial-gradient(closest-side, rgba(27, 27, 29, 0.06), transparent 70%);
+  inset: auto 14% -52% 14%;
+  height: 66%;
+  background: radial-gradient(closest-side, rgba(122, 160, 220, 0.2), transparent 70%);
   pointer-events: none;
 }
 
@@ -223,7 +238,7 @@ body {
   width: auto;
   max-width: 82%;
   object-fit: contain;
-  filter: drop-shadow(0 12px 20px rgba(24, 24, 27, 0.12));
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
   transition: transform 0.25s ease;
 }
 
@@ -241,11 +256,12 @@ body {
   width: 27px;
   height: 27px;
   border-radius: 50%;
-  background: #1b1b1d;
-  color: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  color: #14161a;
   font-size: 0.76rem;
   font-weight: 700;
   line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 .service-track-body {
@@ -829,35 +845,6 @@ body {
   color: #6f4b46;
   font-size: 0.78rem;
   line-height: 1.55;
-}
-
-/* Footer ------------------------------------------------------------------ */
-.site-footer {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 3.5rem;
-  border-top: 1px solid #ece9e3;
-  color: #9a978f;
-  font-size: 0.76rem;
-  text-align: center;
-}
-
-.site-footer p {
-  margin: 0.25rem 0;
-}
-
-.site-footer .muted {
-  color: #a6a29a;
-}
-
-.footer-legal a {
-  color: #7f7d78;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.footer-legal a:hover {
-  color: #1b1b1d;
 }
 
 /* Responsive -------------------------------------------------------------- */

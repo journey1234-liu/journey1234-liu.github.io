@@ -186,7 +186,7 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6.5"/><path d="M12 9.5 8.5 12.6"/><path d="M12 9.5l3.5 3.1"/><path d="M8.5 12.6v3.2"/><path d="M15.5 12.6v3.2"/><path d="M8.5 12.6 7 15.4"/><path d="M15.5 12.6 17 15.4"/></svg>
           </span>
-          <span>${escapeHtml(SITE.title)}</span>
+          <span lang="zh-CN">${escapeHtml(SITE.title)}</span>
         </a>
         <nav class="nav" aria-label="Primary">
           <a class="nav-item" href="${escapeHtml(challengeUrl)}">${escapeHtml(SITE.headerLink)}</a>
@@ -199,7 +199,7 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
         <span class="hero-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v6.7"/><path d="M12 9.2 8.2 12.4"/><path d="M12 9.2l3.8 3.2"/><path d="M8.2 12.4v3.3"/><path d="M15.8 12.4v3.3"/><path d="M8.2 12.4 6.6 15.3"/><path d="M15.8 12.4l1.6 2.9"/></svg>
         </span>
-        <h1 id="service-page-title">${escapeHtml(SITE.title)}</h1>
+        <h1 id="service-page-title" lang="zh-CN">${escapeHtml(SITE.title)}</h1>
         <p class="subtitle">${escapeHtml(SITE.subtitle)}</p>
       </section>
 
@@ -210,17 +210,7 @@ function renderApp(config: ServiceConfig, challengeUrl: string): string {
         </p>
         <div class="service-track-grid">${tracks}</div>
       </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>${escapeHtml(SITE.organizer)}</p>
-      <p class="muted">${escapeHtml(SITE.footerNote)}</p>
-      <p class="muted footer-legal">
-        <a href="${escapeHtml(base)}privacy.html">Privacy policy</a>
-        <span aria-hidden="true"> · </span>
-        <a href="${escapeHtml(base)}terms.html">Terms of use</a>
-      </p>
-    </footer>`;
+    </main>`;
 }
 
 async function mount(): Promise<void> {
@@ -231,7 +221,7 @@ async function mount(): Promise<void> {
   const challengeUrl =
     safeHttpUrl(config.challengeUrl) ?? DEFAULT_CHALLENGE_URL;
 
-  document.title = "ATM26 Service — Airway analysis from chest CT";
+  document.title = "气道树建模";
   app.innerHTML = renderApp(config, challengeUrl);
 
   for (const track of SERVICE_TRACKS) {
