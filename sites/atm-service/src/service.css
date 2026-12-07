@@ -95,7 +95,7 @@ img {
 
 /* Shell ------------------------------------------------------------------- */
 .page {
-  width: min(100% - 2.5rem, 900px);
+  width: min(100% - 2.5rem, 1180px);
   margin-inline: auto;
   padding: 3.4rem 0 4.5rem;
 }
@@ -146,7 +146,16 @@ img {
 /* Functions --------------------------------------------------------------- */
 .functions {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
+}
+
+/* The two functions sit side by side; each keeps its own upload, status and
+   log, so the pair is aligned at the top rather than stretched. */
+.fn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
 }
 
 .service-config-notice {
@@ -177,8 +186,8 @@ img {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 0.8rem;
-  height: 216px;
-  padding: 0.9rem 1.5rem;
+  height: 198px;
+  padding: 0.85rem 1.1rem;
   border-bottom: 1px solid #0a0e15;
   background: radial-gradient(120% 110% at 16% 0%, #1b2d49 0%, #0d1626 52%, #070c15 100%);
   overflow: hidden;
@@ -227,7 +236,7 @@ img {
 .fn-pane-input {
   width: auto;
   max-width: 100%;
-  height: 140px;
+  height: 126px;
   object-fit: contain;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
   transition: transform 0.25s ease;
@@ -236,7 +245,7 @@ img {
 .fn-pane-output {
   width: auto;
   max-width: 100%;
-  height: 152px;
+  height: 138px;
   object-fit: contain;
   filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
   transition: transform 0.25s ease;
@@ -270,8 +279,8 @@ img {
 /* Card body --------------------------------------------------------------- */
 .fn-body {
   display: grid;
-  gap: 0.9rem;
-  padding: 1.45rem 1.6rem 1.5rem;
+  gap: 0.85rem;
+  padding: 1.3rem 1.35rem 1.35rem;
 }
 
 .fn-head h3 {
@@ -938,7 +947,8 @@ img {
 
 /* Intro card -------------------------------------------------------------- */
 .intro {
-  margin-top: 3.2rem;
+  max-width: 940px;
+  margin: 3.2rem auto 0;
   padding: 2.1rem 2.3rem 2.2rem;
   border: 1px solid var(--panel-line);
   border-radius: var(--radius);
@@ -1006,7 +1016,8 @@ img {
 
 /* Network band ------------------------------------------------------------ */
 .network {
-  margin-top: 2.6rem;
+  max-width: 940px;
+  margin: 2.6rem auto 0;
   padding-top: 2.2rem;
   border-top: 1px solid var(--line-soft);
 }
@@ -1081,9 +1092,28 @@ img {
 }
 
 /* Responsive -------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .fn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fn-cover {
+    height: 216px;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .fn-pane-input {
+    height: 140px;
+  }
+
+  .fn-pane-output {
+    height: 152px;
+  }
+}
+
 @media (max-width: 900px) {
   .page {
-    width: min(100% - 2rem, 900px);
+    width: min(100% - 2rem, 1180px);
   }
 
   .intro {
@@ -1097,7 +1127,7 @@ img {
 
 @media (max-width: 640px) {
   .page {
-    width: min(100% - 1.6rem, 900px);
+    width: min(100% - 1.6rem, 1180px);
     padding: 2.4rem 0 3.2rem;
   }
 
