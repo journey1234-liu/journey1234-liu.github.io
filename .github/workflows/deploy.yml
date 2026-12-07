@@ -95,6 +95,7 @@ jobs:
           test -f deploy/index.html
           test -f deploy/atm26/index.html
           test -f deploy/atm-service/index.html
+          cp sites/atm-service/redirect/index.html deploy/atm-service/index.html
 
       # Run after the site is assembled so a fresh snapshot replaces the
       # committed fallback instead of being overwritten by it. The token stays
