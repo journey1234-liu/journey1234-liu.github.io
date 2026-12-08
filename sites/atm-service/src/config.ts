@@ -5,6 +5,8 @@ export interface ServiceConfig {
   maxFileSizeMB: number;
   maxFiles: number;
   accept: string[];
+  /** True when the page is served behind the laboratory SSO gate. */
+  sso: boolean;
 }
 
 export const DEFAULT_SERVICE_CONFIG: ServiceConfig = {
@@ -12,6 +14,7 @@ export const DEFAULT_SERVICE_CONFIG: ServiceConfig = {
   maxFileSizeMB: 500,
   maxFiles: 20,
   accept: [".nii", ".nii.gz", ".mha"],
+  sso: false,
 };
 
 function positiveNumber(value: unknown, fallback: number): number {
@@ -61,6 +64,7 @@ export function parseServiceConfig(raw: unknown): ServiceConfig {
       accepted.length > 0
         ? accepted.map((entry) => entry.trim().toLowerCase())
         : [...DEFAULT_SERVICE_CONFIG.accept],
+    sso: record.sso === true,
   };
 }
 

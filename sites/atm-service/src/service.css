@@ -93,6 +93,57 @@ img {
   left: 0;
 }
 
+/* Session chip (only rendered behind the laboratory SSO) ------------------ */
+.user-chip {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.3rem 0.35rem 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 18px rgba(22, 54, 92, 0.1);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.user-chip[hidden] {
+  display: none;
+}
+
+.user-chip-name {
+  overflow: hidden;
+  max-width: 12rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-chip-logout {
+  flex: none;
+  padding: 0.24rem 0.62rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.user-chip-logout:hover {
+  background: var(--navy-soft);
+}
+
+.user-chip-logout:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 /* Shell ------------------------------------------------------------------- */
 .page {
   width: min(100% - 2.5rem, 940px);

@@ -245,6 +245,13 @@ function renderIntro(): string {
       </section>`;
 }
 
+/** Session chip shown only when the page runs behind the laboratory SSO. */
+const USER_CHIP = `
+      <div class="user-chip" data-role="user-chip" hidden>
+        <span class="user-chip-name" data-role="user-name"></span>
+        <button type="button" class="user-chip-logout" data-role="logout">退出</button>
+      </div>`;
+
 function renderApp(config: ServiceConfig): string {
   const apiAvailable = config.apiBase.length > 0;
   const tracks = SERVICE_TRACKS.map((track) =>
@@ -256,6 +263,7 @@ function renderApp(config: ServiceConfig): string {
     <a class="skip-link" href="#main">跳至主要内容</a>
 
     <main id="main" class="page" tabindex="-1">
+      ${config.sso ? USER_CHIP : ""}
       <section class="hero" aria-labelledby="service-page-title" style="${heroStyle}">
         <h1 id="service-page-title" lang="zh-CN">${escapeHtml(SITE.title)}</h1>
         <p class="hero-sub">${escapeHtml(SITE.subtitle)}</p>
@@ -273,6 +281,40 @@ function renderApp(config: ServiceConfig): string {
     </main>`;
 }
 
+async function initSsoChip(config: ServiceConfig): Promise<void> {
+  const chip = document.querySelector<HTMLElement>('[data-role="user-chip"]');
+  if (!chip) return;
+  const base = config.apiBase;
+  try {
+    const response = await fetch(`${base}/api/sso/session`, {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (!response.ok) return;
+    const data = (await response.json()) as { displayName?: string };
+    const label = chip.querySelector<HTMLElement>('[data-role="user-name"]');
+    if (label) label.textContent = data.displayName || "已登录";
+    chip.hidden = false;
+  } catch {
+    return;
+  }
+
+  chip
+    .querySelector<HTMLButtonElement>('[data-role="logout"]')
+    ?.addEventListener("click", async (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      button.disabled = true;
+      try {
+        await fetch(`${base}/api/sso/logout`, {
+          method: "POST",
+          credentials: "same-origin",
+        });
+      } finally {
+        window.location.href = base || "/";
+      }
+    });
+}
+
 async function mount(): Promise<void> {
   const app = document.getElementById("app");
   if (!app) return;
@@ -281,6 +323,8 @@ async function mount(): Promise<void> {
 
   document.title = "AI呼吸专家";
   app.innerHTML = renderApp(config);
+
+  if (config.sso) void initSsoChip(config);
 
   for (const track of SERVICE_TRACKS) {
     const root = app.querySelector<HTMLElement>(
