@@ -32,6 +32,15 @@ full server log (the same list the service has always shown); the toggle is a
 real button with `aria-expanded`/`aria-controls`, and the latest line keeps the
 severity colour of its entry.
 
+### SSO deployment
+
+The same source is also built with `VITE_BASE_PATH=/` and served at
+<https://respiratory.discovery.intern-ai.org.cn/>, where nginx gates every
+request behind the laboratory SSO (see `../../atm-service/docs/SSO_INTEGRATION.md`).
+That build's `data/service-config.json` sets `"sso": true`, which renders the
+session chip in the top-right corner; the default build omits the field and
+stays open.
+
 ### Waiting queue
 
 When the backend reports `queue` on a job snapshot (the job is waiting for one of
