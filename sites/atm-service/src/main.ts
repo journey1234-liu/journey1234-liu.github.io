@@ -246,10 +246,18 @@ function renderIntro(): string {
 }
 
 /** Session chip shown only when the page runs behind the laboratory SSO. */
+const LOGOUT_ICON = `<svg class="user-chip-icon" width="15" height="15" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
+
 const USER_CHIP = `
       <div class="user-chip" data-role="user-chip" hidden>
+        <span class="user-chip-dot" aria-hidden="true"></span>
         <span class="user-chip-name" data-role="user-name"></span>
-        <button type="button" class="user-chip-logout" data-role="logout">退出</button>
+        <button type="button" class="user-chip-logout" data-role="logout"
+          title="退出登录（同时退出实验室统一登录）">
+          ${LOGOUT_ICON}<span>退出登录</span>
+        </button>
       </div>`;
 
 function renderApp(config: ServiceConfig): string {
@@ -301,17 +309,12 @@ async function initSsoChip(config: ServiceConfig): Promise<void> {
 
   chip
     .querySelector<HTMLButtonElement>('[data-role="logout"]')
-    ?.addEventListener("click", async (event) => {
+    ?.addEventListener("click", (event) => {
       const button = event.currentTarget as HTMLButtonElement;
       button.disabled = true;
-      try {
-        await fetch(`${base}/api/sso/logout`, {
-          method: "POST",
-          credentials: "same-origin",
-        });
-      } finally {
-        window.location.href = base || "/";
-      }
+      // A full navigation: the server clears the session and bounces the
+      // browser to the SSO login page, so no cached shell can linger.
+      window.location.href = `${base}/_sso/logout`;
     });
 }
 

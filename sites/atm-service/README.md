@@ -34,12 +34,14 @@ severity colour of its entry.
 
 ### SSO deployment
 
-The same source is also built with `VITE_BASE_PATH=/` and served at
-<https://respiratory.discovery.intern-ai.org.cn/>, where nginx gates every
-request behind the laboratory SSO (see `../../atm-service/docs/SSO_INTEGRATION.md`).
-That build's `data/service-config.json` sets `"sso": true`, which renders the
-session chip in the top-right corner; the default build omits the field and
-stays open.
+The same source is built with `VITE_BASE_PATH=/` and served at
+<https://respiratory.discovery.intern-ai.org.cn/>, the only visitor entry: nginx
+gates every request behind the laboratory SSO (see
+`../../atm-service/docs/SSO_INTEGRATION.md`), and the legacy
+`www.atm-services.com.cn/atm-service/` 302s there. That build's
+`data/service-config.json` sets `"sso": true`, which renders the session chip
+(top-right: signed-in name plus a high-contrast 退出登录 button); the default
+build omits the field and stays open.
 
 ### Waiting queue
 
