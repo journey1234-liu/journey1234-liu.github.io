@@ -992,14 +992,15 @@ img {
 }
 
 .intro-highlight {
-  padding: 0.85rem 0.95rem;
+  padding: 0.95rem 1.05rem;
   border: 1px solid #f0e9d8;
   border-radius: 8px;
   background: #fff;
+  text-align: center;
 }
 
 .intro-highlight h3 {
-  margin: 0 0 0.28rem;
+  margin: 0 0 0.32rem;
   color: var(--navy);
   font-size: 0.8rem;
   font-weight: 700;

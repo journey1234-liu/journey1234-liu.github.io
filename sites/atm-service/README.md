@@ -13,7 +13,7 @@ The page is laid out as an editorial single column:
 - **two function cards** — 二值气道建模 (binary mask) and 多类气道建模
   (multi-class labels), each with a description, its clinical significance, the
   accepted formats, and its own upload → progress → log → download workflow;
-- **简介 (intro)** — the digital-lung narrative plus two highlights (毫米级重建, 分支级解析);
+- **简介 (intro)** — the digital-lung narrative plus two centred highlights (全景式解剖建模, 谱系化语义标定);
 - **合作机构 strip** — an auto-scrolling marquee of collaborating institutions;
 - **更多能力** — placeholder panels for 数字肺数据平台 and 重症肺炎演化 (a
   centred “<name>介绍” heading only; deliberately no artwork, no status badge
