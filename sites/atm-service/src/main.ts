@@ -239,7 +239,7 @@ function renderIntro(): string {
       </section>
 
       <section class="upcoming" aria-labelledby="upcoming-title">
-        <h2 id="upcoming-title" class="upcoming-title">更多能力</h2>
+        <h2 id="upcoming-title" class="upcoming-title">更多能力（敬请期待）</h2>
         <div class="upcoming-grid">${UPCOMING.map(renderUpcomingCard).join("")}
         </div>
       </section>`;
