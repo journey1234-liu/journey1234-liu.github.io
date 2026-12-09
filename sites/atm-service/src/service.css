@@ -1121,6 +1121,28 @@ img {
   border-top: 1px solid var(--line-soft);
 }
 
+/* Affiliation marks: equal height, hairline divider between them. */
+.partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  margin: 0 auto 1.55rem;
+}
+
+.partner-mark {
+  display: block;
+  height: 3.45rem;
+  width: auto;
+}
+
+.partners-divider {
+  flex: none;
+  width: 1px;
+  height: 2.05rem;
+  background: #d7d3ca;
+}
+
 .network-lead {
   margin: 0 auto 1.7rem;
   max-width: 46rem;
@@ -1296,6 +1318,19 @@ img {
 
   .fn-pane-arrow {
     flex-basis: 16px;
+  }
+
+  .partners {
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .partner-mark {
+    height: 2.55rem;
+  }
+
+  .partners-divider {
+    height: 1.6rem;
   }
 
   .fn-body {

@@ -208,6 +208,28 @@ function renderUpcomingCard(feature: UpcomingFeature): string {
           </article>`;
 }
 
+/** Affiliation marks shown above the network copy. */
+function renderPartners(): string {
+  return `
+        <div class="partners">
+          <img
+            class="partner-mark partner-mark-ailab"
+            src="${escapeHtml(resolveAsset("img/partners/ailab-logo.webp"))}"
+            alt="上海人工智能实验室"
+            width="452"
+            height="260"
+            decoding="async"
+          /><span class="partners-divider" aria-hidden="true"></span><img
+            class="partner-mark partner-mark-sjtu"
+            src="${escapeHtml(resolveAsset("img/partners/sjtu-logo.webp"))}"
+            alt="上海交通大学"
+            width="437"
+            height="114"
+            decoding="async"
+          />
+        </div>`;
+}
+
 function renderIntro(): string {
   const paragraphs = INTRO.paragraphs
     .map((text) => `<p>${escapeHtml(text)}</p>`)
@@ -234,6 +256,7 @@ function renderIntro(): string {
 
       <section class="network" aria-labelledby="network-title">
         <h2 id="network-title" class="visually-hidden">${escapeHtml(NETWORK.marqueeLabel)}</h2>
+        ${renderPartners()}
         <p class="network-lead">${escapeHtml(NETWORK.lead)}</p>
         ${renderLogoMarquee(NETWORK.marqueeLabel)}
       </section>
