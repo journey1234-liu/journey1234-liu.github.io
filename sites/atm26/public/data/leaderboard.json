@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-10T11:26:14+00:00",
+  "generated_at": "2026-12-10T12:03:42+00:00",
   "ranking_policy": {
     "method": "mean rank across metrics; ties use average rank",
     "submission_selection": "latest approved successful submission per team and track"
@@ -2844,28 +2844,28 @@
         "track-3": {
           "entries": [
             {
-              "mean_rank": 1.5,
+              "mean_rank": 1.0,
               "metric_ranks": {
-                "frame_accuracy": 2.0,
-                "frame_macro_f1": 2.0,
+                "frame_accuracy": 1.0,
+                "frame_macro_f1": 1.0,
                 "segment_f1_50": 1.0,
                 "sequence_edit": 1.0
               },
               "metrics": {
-                "frame_accuracy": 0.8745688734242896,
-                "frame_macro_f1": 0.7277521164636852,
-                "segment_f1_50": 0.8499491565037374,
-                "sequence_edit": 0.8679073701369023
+                "frame_accuracy": 0.957146781430272,
+                "frame_macro_f1": 0.9234827790358903,
+                "segment_f1_50": 0.971046396387527,
+                "sequence_edit": 0.9846255298740679
               },
-              "rank": 1.5,
-              "submission_timestamp": "2026-12-09T09:35:20+00:00",
+              "rank": 1.0,
+              "submission_timestamp": "2026-12-10T11:54:18+00:00",
               "team_display_name": "BioMaker(ziyanhuang)"
             },
             {
-              "mean_rank": 1.5,
+              "mean_rank": 2.0,
               "metric_ranks": {
-                "frame_accuracy": 1.0,
-                "frame_macro_f1": 1.0,
+                "frame_accuracy": 2.0,
+                "frame_macro_f1": 2.0,
                 "segment_f1_50": 2.0,
                 "sequence_edit": 2.0
               },
@@ -2875,7 +2875,7 @@
                 "segment_f1_50": 0.7413734291890942,
                 "sequence_edit": 0.7157781021127452
               },
-              "rank": 1.5,
+              "rank": 2.0,
               "submission_timestamp": "2026-12-10T11:16:26+00:00",
               "team_display_name": "usst(QibiaoWu)"
             },
