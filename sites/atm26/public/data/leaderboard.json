@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-09T09:44:17+00:00",
+  "generated_at": "2026-12-10T11:26:14+00:00",
   "ranking_policy": {
     "method": "mean rank across metrics; ties use average rank",
     "submission_selection": "latest approved successful submission per team and track"
@@ -2844,10 +2844,10 @@
         "track-3": {
           "entries": [
             {
-              "mean_rank": 1.0,
+              "mean_rank": 1.5,
               "metric_ranks": {
-                "frame_accuracy": 1.0,
-                "frame_macro_f1": 1.0,
+                "frame_accuracy": 2.0,
+                "frame_macro_f1": 2.0,
                 "segment_f1_50": 1.0,
                 "sequence_edit": 1.0
               },
@@ -2857,27 +2857,27 @@
                 "segment_f1_50": 0.8499491565037374,
                 "sequence_edit": 0.8679073701369023
               },
-              "rank": 1.0,
+              "rank": 1.5,
               "submission_timestamp": "2026-12-09T09:35:20+00:00",
               "team_display_name": "BioMaker(ziyanhuang)"
             },
             {
-              "mean_rank": 2.0,
+              "mean_rank": 1.5,
               "metric_ranks": {
-                "frame_accuracy": 2.0,
-                "frame_macro_f1": 2.0,
+                "frame_accuracy": 1.0,
+                "frame_macro_f1": 1.0,
                 "segment_f1_50": 2.0,
                 "sequence_edit": 2.0
               },
               "metrics": {
-                "frame_accuracy": 0.8053291823093124,
-                "frame_macro_f1": 0.5886524345093549,
-                "segment_f1_50": 0.484484520450857,
-                "sequence_edit": 0.4415885227503673
+                "frame_accuracy": 0.8839697219424351,
+                "frame_macro_f1": 0.7876395006587531,
+                "segment_f1_50": 0.7413734291890942,
+                "sequence_edit": 0.7157781021127452
               },
-              "rank": 2.0,
-              "submission_timestamp": "2026-12-07T18:38:00+00:00",
-              "team_display_name": "Organizers(romiqi)"
+              "rank": 1.5,
+              "submission_timestamp": "2026-12-10T11:16:26+00:00",
+              "team_display_name": "usst(QibiaoWu)"
             },
             {
               "mean_rank": 3.0,
@@ -2888,12 +2888,30 @@
                 "sequence_edit": 3.0
               },
               "metrics": {
+                "frame_accuracy": 0.8053291823093124,
+                "frame_macro_f1": 0.5886524345093549,
+                "segment_f1_50": 0.484484520450857,
+                "sequence_edit": 0.4415885227503673
+              },
+              "rank": 3.0,
+              "submission_timestamp": "2026-12-07T18:38:00+00:00",
+              "team_display_name": "Organizers(romiqi)"
+            },
+            {
+              "mean_rank": 4.0,
+              "metric_ranks": {
+                "frame_accuracy": 4.0,
+                "frame_macro_f1": 4.0,
+                "segment_f1_50": 4.0,
+                "sequence_edit": 4.0
+              },
+              "metrics": {
                 "frame_accuracy": 0.3554772151512377,
                 "frame_macro_f1": 0.4614391356991456,
                 "segment_f1_50": 0.15973326394263312,
                 "sequence_edit": 0.13380970882145346
               },
-              "rank": 3.0,
+              "rank": 4.0,
               "submission_timestamp": "2026-11-15T04:08:43+00:00",
               "team_display_name": "Organizers(kkdls19)"
             }
