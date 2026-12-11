@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-10T12:03:42+00:00",
+  "generated_at": "2026-12-11T11:52:29+00:00",
   "ranking_policy": {
     "method": "mean rank across metrics; ties use average rank",
     "submission_selection": "latest approved successful submission per team and track"
@@ -2870,13 +2870,13 @@
                 "sequence_edit": 2.0
               },
               "metrics": {
-                "frame_accuracy": 0.8839697219424351,
-                "frame_macro_f1": 0.7876395006587531,
-                "segment_f1_50": 0.7413734291890942,
-                "sequence_edit": 0.7157781021127452
+                "frame_accuracy": 0.9309281811799897,
+                "frame_macro_f1": 0.8441562180378709,
+                "segment_f1_50": 0.923412058755626,
+                "sequence_edit": 0.9417930757964871
               },
               "rank": 2.0,
-              "submission_timestamp": "2026-12-10T11:16:26+00:00",
+              "submission_timestamp": "2026-12-11T11:42:04+00:00",
               "team_display_name": "usst(QibiaoWu)"
             },
             {
