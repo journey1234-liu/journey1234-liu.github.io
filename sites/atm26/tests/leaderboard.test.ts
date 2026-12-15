@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateLeaderboard, parseLeaderboard } from "../src/leaderboardSchema";
+import { validateLeaderboard, parseLeaderboard, type TrackLeaderboard } from "../src/leaderboardSchema";
 import {
   renderLeaderboard,
   renderBoard,
@@ -600,20 +600,57 @@ describe("podium medals", () => {
   });
 
   it("gives both teams of a first-place tie the gold medal", () => {
-    // Validation Track 1 starts 1.5, 1.5, 3: two tied firsts, then third.
+    // Synthetic board (1.5, 1.5, 3): two tied firsts, then third. A fixture
+    // keeps the tie/medal logic test independent of the live longterm board,
+    // which changes whenever a new result arrives.
+    const tieTrack: TrackLeaderboard = {
+      metrics: [
+        { name: "DSC", higher_is_better: true },
+        { name: "clDice", higher_is_better: true },
+        { name: "TLD", higher_is_better: true },
+        { name: "BD", higher_is_better: true },
+        { name: "Betti0Error", higher_is_better: false },
+      ],
+      entries: [
+        {
+          rank: 1.5,
+          team_display_name: "Team A",
+          metrics: { DSC: 0.9, clDice: 0.9, TLD: 0.9, BD: 0.9, Betti0Error: 0 },
+          metric_ranks: { DSC: 1.5, clDice: 1.5, TLD: 1.5, BD: 1.5, Betti0Error: 1.5 },
+          mean_rank: 1.5,
+          submission_tag: "miccai26",
+        },
+        {
+          rank: 1.5,
+          team_display_name: "Team B",
+          metrics: { DSC: 0.9, clDice: 0.9, TLD: 0.9, BD: 0.9, Betti0Error: 0 },
+          metric_ranks: { DSC: 1.5, clDice: 1.5, TLD: 1.5, BD: 1.5, Betti0Error: 1.5 },
+          mean_rank: 1.5,
+          submission_tag: "miccai26",
+        },
+        {
+          rank: 3.0,
+          team_display_name: "Team C",
+          metrics: { DSC: 0.8, clDice: 0.8, TLD: 0.8, BD: 0.8, Betti0Error: 0 },
+          metric_ranks: { DSC: 3.0, clDice: 3.0, TLD: 3.0, BD: 3.0, Betti0Error: 3.0 },
+          mean_rank: 3.0,
+          submission_tag: "miccai26",
+        },
+      ],
+    };
     const html = renderBoard(
       VALIDATION,
       "track-1",
-      snapshot().phases["longterm-validation"].tracks["track-1"],
+      tieTrack,
       "",
       ASC,
       { size: 0, index: 0 },
     );
     const rows = html.split("</tr>");
-    for (const name of ["cesar.acebes (UpfHsp)", "jjzhu (MUST-MEDAI)"]) {
+    for (const name of ["Team A", "Team B"]) {
       expect(rows.find((row) => row.includes(name)), name).toContain("lb-medal--gold");
     }
-    expect(rows.find((row) => row.includes("ziyanhuang (BioMaker)"))).toContain(
+    expect(rows.find((row) => row.includes("Team C"))).toContain(
       "lb-medal--copper",
     );
     expect(html.match(/lb-medal--gold/g)).toHaveLength(2);
