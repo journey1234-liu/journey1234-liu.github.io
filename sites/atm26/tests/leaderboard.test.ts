@@ -462,8 +462,8 @@ describe("board paging", () => {
       LONGTERM, "track-1", snapshot.phases["longterm-test"].tracks["track-1"], "", ASC,
     );
     expect(longterm).toContain("MICCAI 26 challenge submission");
-    expect(longterm).not.toContain("Post-MICCAI 26 challenge submission");
-    // Track 2 carries the one post-challenge row, next to the frozen ones.
+    expect(longterm).toContain("Post-MICCAI 26 challenge submission");
+    // Track 2 also carries a post-challenge row, next to the frozen ones.
     const longtermTrack2 = renderBoard(
       LONGTERM, "track-2", snapshot.phases["longterm-test"].tracks["track-2"], "", ASC,
     );
@@ -586,15 +586,59 @@ describe("podium medals", () => {
     );
 
   it("awards gold, silver and copper to the three podium ranks", () => {
-    const html = allRows();
+    // Synthetic board (1, 2, 3) so the medal rendering test does not depend
+    // on which team currently leads the live Longterm Test board.
+    const podiumTrack: TrackLeaderboard = {
+      metrics: [
+        { name: "DSC", higher_is_better: true },
+        { name: "clDice", higher_is_better: true },
+        { name: "TLD", higher_is_better: true },
+        { name: "BD", higher_is_better: true },
+        { name: "Betti0Error", higher_is_better: false },
+      ],
+      entries: [
+        {
+          rank: 1.0,
+          team_display_name: "Team A",
+          metrics: { DSC: 0.9, clDice: 0.9, TLD: 0.9, BD: 0.9, Betti0Error: 0 },
+          metric_ranks: { DSC: 1.0, clDice: 1.0, TLD: 1.0, BD: 1.0, Betti0Error: 1.0 },
+          mean_rank: 1.0,
+          submission_tag: "post-miccai26",
+        },
+        {
+          rank: 2.0,
+          team_display_name: "Team B",
+          metrics: { DSC: 0.8, clDice: 0.8, TLD: 0.8, BD: 0.8, Betti0Error: 0 },
+          metric_ranks: { DSC: 2.0, clDice: 2.0, TLD: 2.0, BD: 2.0, Betti0Error: 2.0 },
+          mean_rank: 2.0,
+          submission_tag: "miccai26",
+        },
+        {
+          rank: 3.0,
+          team_display_name: "Team C",
+          metrics: { DSC: 0.7, clDice: 0.7, TLD: 0.7, BD: 0.7, Betti0Error: 0 },
+          metric_ranks: { DSC: 3.0, clDice: 3.0, TLD: 3.0, BD: 3.0, Betti0Error: 3.0 },
+          mean_rank: 3.0,
+          submission_tag: "miccai26",
+        },
+      ],
+    };
+    const html = renderBoard(
+      LONGTERM,
+      "track-1",
+      podiumTrack,
+      "",
+      ASC,
+      { size: 0, index: 0 },
+    );
     expect(html.match(/lb-medal--gold/g)).toHaveLength(1);
     expect(html.match(/lb-medal--silver/g)).toHaveLength(1);
     expect(html.match(/lb-medal--copper/g)).toHaveLength(1);
 
     // The medal follows the team name, before the era tag.
     const goldRow = html.split("</tr>").find((row) => row.includes("lb-medal--gold"))!;
-    expect(goldRow).toContain("MUST-MEDAI");
-    expect(goldRow.indexOf("MUST-MEDAI")).toBeLessThan(goldRow.indexOf("lb-medal--gold"));
+    expect(goldRow).toContain("Team A");
+    expect(goldRow.indexOf("Team A")).toBeLessThan(goldRow.indexOf("lb-medal--gold"));
     expect(goldRow.indexOf("lb-medal--gold")).toBeLessThan(goldRow.indexOf("lb-tag"));
     expect(goldRow).toContain('aria-label="Gold medal"');
   });
