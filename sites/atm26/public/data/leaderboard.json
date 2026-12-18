@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-18T03:30:06+00:00",
+  "generated_at": "2026-12-18T05:01:39+00:00",
   "ranking_policy": {
     "method": "mean rank across metrics; ties use average rank",
     "submission_selection": "latest approved successful submission per team and track"
@@ -1278,6 +1278,32 @@
           ],
           "entries": [
             {
+              "team_display_name": "BioMaker",
+              "metrics": {
+                "ACC": 0.9454024397315796,
+                "F1": 0.9449092563084741,
+                "SC": 0.902047860721868,
+                "TD": 1.2492939173371016,
+                "TAcc": 0.9702201511822479,
+                "mDice": 0.7928433710750494,
+                "mclDice": 0.830896059884218
+              },
+              "submission_tag": "post-miccai26",
+              "submission_timestamp": "2026-12-18T02:57:22+00:00",
+              "origin": "own",
+              "metric_ranks": {
+                "ACC": 1.0,
+                "F1": 1.0,
+                "SC": 1.0,
+                "TD": 1.0,
+                "TAcc": 1.0,
+                "mDice": 1.0,
+                "mclDice": 1.0
+              },
+              "mean_rank": 1.0,
+              "rank": 1.0
+            },
+            {
               "team_display_name": "deeptree",
               "metrics": {
                 "ACC": 0.938573464744004,
@@ -1292,16 +1318,16 @@
               "submission_timestamp": "2026-10-08T06:27:52+00:00",
               "origin": "own",
               "metric_ranks": {
-                "ACC": 1.0,
-                "F1": 1.0,
-                "SC": 1.0,
-                "TD": 1.0,
-                "TAcc": 1.0,
-                "mDice": 3.0,
-                "mclDice": 4.0
+                "ACC": 2.0,
+                "F1": 2.0,
+                "SC": 2.0,
+                "TD": 2.0,
+                "TAcc": 2.0,
+                "mDice": 4.0,
+                "mclDice": 5.0
               },
-              "mean_rank": 1.7142857142857142,
-              "rank": 1.0
+              "mean_rank": 2.7142857142857144,
+              "rank": 2.0
             },
             {
               "team_display_name": "MUST-MEDAI",
@@ -1317,17 +1343,17 @@
               "submission_timestamp": "2026-09-05T14:58:59+00:00",
               "origin": "own",
               "metric_ranks": {
-                "ACC": 3.0,
-                "F1": 5.0,
-                "SC": 3.0,
-                "TD": 3.0,
-                "TAcc": 3.0,
-                "mDice": 5.0,
-                "mclDice": 2.0
+                "ACC": 4.0,
+                "F1": 6.0,
+                "SC": 4.0,
+                "TD": 4.0,
+                "TAcc": 4.0,
+                "mDice": 6.0,
+                "mclDice": 3.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 3.4285714285714284,
-              "rank": 2.0
+              "mean_rank": 4.428571428571429,
+              "rank": 3.0
             },
             {
               "team_display_name": "deeptree",
@@ -1343,17 +1369,17 @@
               "submission_timestamp": "2026-09-15T10:13:06+00:00",
               "origin": "own",
               "metric_ranks": {
-                "ACC": 5.0,
-                "F1": 2.0,
-                "SC": 7.0,
-                "TD": 5.0,
-                "TAcc": 5.0,
-                "mDice": 2.0,
-                "mclDice": 1.0
+                "ACC": 6.0,
+                "F1": 3.0,
+                "SC": 8.0,
+                "TD": 6.0,
+                "TAcc": 6.0,
+                "mDice": 3.0,
+                "mclDice": 2.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 3.857142857142857,
-              "rank": 3.0
+              "mean_rank": 4.857142857142857,
+              "rank": 4.0
             },
             {
               "team_display_name": "junqiangmler",
@@ -1369,43 +1395,17 @@
               "submission_timestamp": "2026-09-08T05:27:53+00:00",
               "origin": "own",
               "metric_ranks": {
-                "ACC": 4.0,
-                "F1": 4.0,
-                "SC": 5.0,
-                "TD": 4.0,
-                "TAcc": 4.0,
+                "ACC": 5.0,
+                "F1": 5.0,
+                "SC": 6.0,
+                "TD": 5.0,
+                "TAcc": 5.0,
                 "mDice": 9.0,
-                "mclDice": 3.0
+                "mclDice": 4.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 4.714285714285714,
-              "rank": 4.0
-            },
-            {
-              "team_display_name": "topoatm",
-              "metrics": {
-                "ACC": 0.8997972817582865,
-                "F1": 0.9001458216653597,
-                "SC": 0.7814024787045145,
-                "TD": 3.3748911573952824,
-                "TAcc": 0.9257614026774843,
-                "mDice": 0.7901291463067291,
-                "mclDice": 0.7979348016440798
-              },
-              "submission_timestamp": "2026-09-20T22:48:38+00:00",
-              "origin": "own",
-              "metric_ranks": {
-                "ACC": 6.0,
-                "F1": 6.0,
-                "SC": 4.0,
-                "TD": 6.0,
-                "TAcc": 6.0,
-                "mDice": 1.0,
-                "mclDice": 6.0
-              },
-              "submission_tag": "miccai26",
-              "mean_rank": 5.0,
-              "rank": 5.5
+              "mean_rank": 5.571428571428571,
+              "rank": 5.0
             },
             {
               "team_display_name": "UpfHsp",
@@ -1421,43 +1421,43 @@
               "submission_timestamp": "2026-09-08T19:12:00+00:00",
               "origin": "own",
               "metric_ranks": {
-                "ACC": 2.0,
-                "F1": 3.0,
-                "SC": 2.0,
-                "TD": 2.0,
-                "TAcc": 2.0,
+                "ACC": 3.0,
+                "F1": 4.0,
+                "SC": 3.0,
+                "TD": 3.0,
+                "TAcc": 3.0,
                 "mDice": 12.0,
                 "mclDice": 12.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 5.0,
-              "rank": 5.5
+              "mean_rank": 5.714285714285714,
+              "rank": 6.0
             },
             {
-              "team_display_name": "bitzh",
+              "team_display_name": "topoatm",
               "metrics": {
-                "ACC": 0.8240192130127009,
-                "F1": 0.8059023653190694,
-                "SC": 0.7384302902422742,
-                "TD": 3.3800410062575774,
-                "TAcc": 0.8972448568115042,
-                "mDice": 0.6916050858267538,
-                "mclDice": 0.7323734001910481
+                "ACC": 0.8997972817582865,
+                "F1": 0.9001458216653597,
+                "SC": 0.7814024787045145,
+                "TD": 3.3748911573952824,
+                "TAcc": 0.9257614026774843,
+                "mDice": 0.7901291463067291,
+                "mclDice": 0.7979348016440798
               },
-              "submission_timestamp": "2026-09-23T13:14:44+00:00",
+              "submission_timestamp": "2026-09-20T22:48:38+00:00",
               "origin": "own",
               "metric_ranks": {
                 "ACC": 7.0,
-                "F1": 10.0,
-                "SC": 6.0,
+                "F1": 7.0,
+                "SC": 5.0,
                 "TD": 7.0,
                 "TAcc": 7.0,
-                "mDice": 10.0,
-                "mclDice": 10.0
+                "mDice": 2.0,
+                "mclDice": 7.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 8.142857142857142,
-              "rank": 7.5
+              "mean_rank": 6.0,
+              "rank": 7.0
             },
             {
               "team_display_name": "GenMI",
@@ -1474,16 +1474,42 @@
               "origin": "seeded",
               "metric_ranks": {
                 "ACC": 10.0,
-                "F1": 8.0,
+                "F1": 9.0,
                 "SC": 10.0,
                 "TD": 10.0,
                 "TAcc": 10.0,
-                "mDice": 4.0,
-                "mclDice": 5.0
+                "mDice": 5.0,
+                "mclDice": 6.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 8.142857142857142,
-              "rank": 7.5
+              "mean_rank": 8.571428571428571,
+              "rank": 8.0
+            },
+            {
+              "team_display_name": "bitzh",
+              "metrics": {
+                "ACC": 0.8240192130127009,
+                "F1": 0.8059023653190694,
+                "SC": 0.7384302902422742,
+                "TD": 3.3800410062575774,
+                "TAcc": 0.8972448568115042,
+                "mDice": 0.6916050858267538,
+                "mclDice": 0.7323734001910481
+              },
+              "submission_timestamp": "2026-09-23T13:14:44+00:00",
+              "origin": "own",
+              "metric_ranks": {
+                "ACC": 8.0,
+                "F1": 10.0,
+                "SC": 7.0,
+                "TD": 8.0,
+                "TAcc": 8.0,
+                "mDice": 10.0,
+                "mclDice": 10.0
+              },
+              "submission_tag": "miccai26",
+              "mean_rank": 8.714285714285714,
+              "rank": 9.0
             },
             {
               "team_display_name": "amilab",
@@ -1499,42 +1525,16 @@
               "submission_timestamp": "2026-09-22T16:33:50+00:00",
               "origin": "own",
               "metric_ranks": {
-                "ACC": 8.0,
-                "F1": 7.0,
-                "SC": 8.0,
-                "TD": 8.0,
-                "TAcc": 8.0,
+                "ACC": 9.0,
+                "F1": 8.0,
+                "SC": 9.0,
+                "TD": 9.0,
+                "TAcc": 9.0,
                 "mDice": 11.0,
                 "mclDice": 11.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 8.714285714285714,
-              "rank": 9.0
-            },
-            {
-              "team_display_name": "BioMaker",
-              "metrics": {
-                "ACC": 0.7737267067926905,
-                "F1": 0.8110318005047474,
-                "SC": 0.39932927846634486,
-                "TD": 8.472388251491743,
-                "TAcc": 0.8157677938939998,
-                "mDice": 0.7105427320624295,
-                "mclDice": 0.7325264035982348
-              },
-              "submission_timestamp": "2026-09-23T10:22:37+00:00",
-              "origin": "seeded",
-              "metric_ranks": {
-                "ACC": 9.0,
-                "F1": 9.0,
-                "SC": 9.0,
-                "TD": 9.0,
-                "TAcc": 9.0,
-                "mDice": 8.0,
-                "mclDice": 9.0
-              },
-              "submission_tag": "miccai26",
-              "mean_rank": 8.857142857142858,
+              "mean_rank": 9.428571428571429,
               "rank": 10.0
             },
             {
@@ -1556,11 +1556,11 @@
                 "SC": 11.0,
                 "TD": 11.0,
                 "TAcc": 11.0,
-                "mDice": 6.0,
-                "mclDice": 8.0
+                "mDice": 7.0,
+                "mclDice": 9.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 9.857142857142858,
+              "mean_rank": 10.142857142857142,
               "rank": 11.0
             },
             {
@@ -1582,11 +1582,11 @@
                 "SC": 12.0,
                 "TD": 12.0,
                 "TAcc": 12.0,
-                "mDice": 7.0,
-                "mclDice": 7.0
+                "mDice": 8.0,
+                "mclDice": 8.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 10.571428571428571,
+              "mean_rank": 10.857142857142858,
               "rank": 12.0
             },
             {
