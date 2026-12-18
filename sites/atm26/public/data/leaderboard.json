@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-18T05:01:39+00:00",
+  "generated_at": "2026-12-18T05:55:43+00:00",
   "ranking_policy": {
     "method": "mean rank across metrics; ties use average rank",
     "submission_selection": "latest approved successful submission per team and track"
@@ -804,6 +804,28 @@
           ],
           "entries": [
             {
+              "team_display_name": "BioMaker",
+              "metrics": {
+                "DSC": 0.9494535482223115,
+                "clDice": 0.9573893889453319,
+                "TLD": 0.9650897366706898,
+                "BD": 0.9458769681778085,
+                "Betti0Error": 0.0
+              },
+              "submission_tag": "post-miccai26",
+              "submission_timestamp": "2026-12-18T05:29:25+00:00",
+              "origin": "own",
+              "metric_ranks": {
+                "DSC": 3.0,
+                "clDice": 2.0,
+                "TLD": 5.0,
+                "BD": 5.0,
+                "Betti0Error": 7.5
+              },
+              "mean_rank": 4.5,
+              "rank": 1.0
+            },
+            {
               "team_display_name": "shedon",
               "metrics": {
                 "DSC": 0.9121284063478265,
@@ -816,14 +838,14 @@
               "submission_timestamp": "2026-12-15T16:28:46+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 18.0,
+                "DSC": 19.0,
                 "clDice": 1.0,
                 "TLD": 1.0,
                 "BD": 1.0,
-                "Betti0Error": 7.0
+                "Betti0Error": 7.5
               },
-              "mean_rank": 5.6,
-              "rank": 1.0
+              "mean_rank": 5.9,
+              "rank": 2.0
             },
             {
               "team_display_name": "MUST-MEDAI",
@@ -837,36 +859,14 @@
               "submission_timestamp": "2026-09-05T13:29:20+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 15.0,
-                "clDice": 2.0,
+                "DSC": 16.0,
+                "clDice": 3.0,
                 "TLD": 3.0,
                 "BD": 2.0,
-                "Betti0Error": 7.0
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 5.8,
-              "rank": 2.0
-            },
-            {
-              "team_display_name": "usst",
-              "metrics": {
-                "DSC": 0.941641472010774,
-                "clDice": 0.9032167385801,
-                "TLD": 0.9588186296479176,
-                "BD": 0.9361472230852312,
-                "Betti0Error": 0.0
-              },
-              "submission_timestamp": "2026-09-03T06:06:56+00:00",
-              "origin": "own",
-              "metric_ranks": {
-                "DSC": 7.0,
-                "clDice": 6.0,
-                "TLD": 6.0,
-                "BD": 5.0,
-                "Betti0Error": 7.0
-              },
-              "submission_tag": "miccai26",
-              "mean_rank": 6.2,
+              "mean_rank": 6.3,
               "rank": 3.0
             },
             {
@@ -881,15 +881,59 @@
               "submission_timestamp": "2026-09-23T09:28:57+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 3.0,
-                "clDice": 14.0,
+                "DSC": 4.0,
+                "clDice": 15.0,
                 "TLD": 4.0,
                 "BD": 4.0,
-                "Betti0Error": 7.0
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 6.4,
+              "mean_rank": 6.9,
               "rank": 4.0
+            },
+            {
+              "team_display_name": "usst",
+              "metrics": {
+                "DSC": 0.941641472010774,
+                "clDice": 0.9032167385801,
+                "TLD": 0.9588186296479176,
+                "BD": 0.9361472230852312,
+                "Betti0Error": 0.0
+              },
+              "submission_timestamp": "2026-09-03T06:06:56+00:00",
+              "origin": "own",
+              "metric_ranks": {
+                "DSC": 8.0,
+                "clDice": 7.0,
+                "TLD": 7.0,
+                "BD": 6.0,
+                "Betti0Error": 7.5
+              },
+              "submission_tag": "miccai26",
+              "mean_rank": 7.1,
+              "rank": 5.0
+            },
+            {
+              "team_display_name": "UpfHsp",
+              "metrics": {
+                "DSC": 0.8372971499128041,
+                "clDice": 0.933344697740611,
+                "TLD": 0.9782623659035941,
+                "BD": 0.9643812544417619,
+                "Betti0Error": 0.0
+              },
+              "submission_timestamp": "2026-08-29T12:50:02+00:00",
+              "origin": "own",
+              "metric_ranks": {
+                "DSC": 21.0,
+                "clDice": 5.0,
+                "TLD": 2.0,
+                "BD": 3.0,
+                "Betti0Error": 7.5
+              },
+              "submission_tag": "miccai26",
+              "mean_rank": 7.7,
+              "rank": 6.0
             },
             {
               "team_display_name": "topoatm",
@@ -904,36 +948,14 @@
               "origin": "own",
               "metric_ranks": {
                 "DSC": 1.0,
-                "clDice": 7.0,
-                "TLD": 11.0,
-                "BD": 10.0,
-                "Betti0Error": 7.0
+                "clDice": 8.0,
+                "TLD": 12.0,
+                "BD": 11.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 7.2,
-              "rank": 5.5
-            },
-            {
-              "team_display_name": "UpfHsp",
-              "metrics": {
-                "DSC": 0.8372971499128041,
-                "clDice": 0.933344697740611,
-                "TLD": 0.9782623659035941,
-                "BD": 0.9643812544417619,
-                "Betti0Error": 0.0
-              },
-              "submission_timestamp": "2026-08-29T12:50:02+00:00",
-              "origin": "own",
-              "metric_ranks": {
-                "DSC": 20.0,
-                "clDice": 4.0,
-                "TLD": 2.0,
-                "BD": 3.0,
-                "Betti0Error": 7.0
-              },
-              "submission_tag": "miccai26",
-              "mean_rank": 7.2,
-              "rank": 5.5
+              "mean_rank": 7.9,
+              "rank": 7.0
             },
             {
               "team_display_name": "aimedlab",
@@ -947,15 +969,15 @@
               "submission_timestamp": "2026-09-20T19:43:34+00:00",
               "origin": "seeded",
               "metric_ranks": {
-                "DSC": 11.0,
-                "clDice": 5.0,
-                "TLD": 12.0,
-                "BD": 11.0,
-                "Betti0Error": 7.0
+                "DSC": 12.0,
+                "clDice": 6.0,
+                "TLD": 13.0,
+                "BD": 12.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 9.2,
-              "rank": 7.0
+              "mean_rank": 10.1,
+              "rank": 8.0
             },
             {
               "team_display_name": "BioMaker",
@@ -969,15 +991,15 @@
               "submission_timestamp": "2026-09-23T09:28:59+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 9.0,
-                "clDice": 3.0,
-                "TLD": 16.0,
-                "BD": 13.0,
-                "Betti0Error": 7.0
+                "DSC": 10.0,
+                "clDice": 4.0,
+                "TLD": 17.0,
+                "BD": 14.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 9.6,
-              "rank": 8.5
+              "mean_rank": 10.5,
+              "rank": 9.5
             },
             {
               "team_display_name": "bitzh",
@@ -991,15 +1013,15 @@
               "submission_timestamp": "2026-09-24T11:54:07+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 14.0,
-                "clDice": 16.0,
-                "TLD": 5.0,
-                "BD": 6.0,
-                "Betti0Error": 7.0
+                "DSC": 15.0,
+                "clDice": 17.0,
+                "TLD": 6.0,
+                "BD": 7.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 9.6,
-              "rank": 8.5
+              "mean_rank": 10.5,
+              "rank": 9.5
             },
             {
               "team_display_name": "cyxai",
@@ -1013,15 +1035,15 @@
               "submission_timestamp": "2026-09-20T23:10:32+00:00",
               "origin": "seeded",
               "metric_ranks": {
-                "DSC": 6.0,
-                "clDice": 9.0,
-                "TLD": 13.0,
-                "BD": 14.0,
-                "Betti0Error": 7.0
+                "DSC": 7.0,
+                "clDice": 10.0,
+                "TLD": 14.0,
+                "BD": 15.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 9.8,
-              "rank": 10.5
+              "mean_rank": 10.7,
+              "rank": 11.0
             },
             {
               "team_display_name": "junqiangmler",
@@ -1035,15 +1057,15 @@
               "submission_timestamp": "2026-09-12T06:47:45+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 8.0,
-                "clDice": 11.0,
-                "TLD": 8.0,
-                "BD": 8.0,
-                "Betti0Error": 14.0
+                "DSC": 9.0,
+                "clDice": 12.0,
+                "TLD": 9.0,
+                "BD": 9.0,
+                "Betti0Error": 15.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 9.8,
-              "rank": 10.5
+              "mean_rank": 10.8,
+              "rank": 12.0
             },
             {
               "team_display_name": "boricuabronchi",
@@ -1057,15 +1079,15 @@
               "submission_timestamp": "2026-09-23T09:42:44+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 17.0,
-                "clDice": 8.0,
-                "TLD": 9.0,
-                "BD": 9.0,
-                "Betti0Error": 7.0
+                "DSC": 18.0,
+                "clDice": 9.0,
+                "TLD": 10.0,
+                "BD": 10.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 10.0,
-              "rank": 12.0
+              "mean_rank": 10.9,
+              "rank": 13.0
             },
             {
               "team_display_name": "GenMI",
@@ -1079,15 +1101,15 @@
               "submission_timestamp": "2026-09-20T17:44:50+00:00",
               "origin": "seeded",
               "metric_ranks": {
-                "DSC": 12.0,
-                "clDice": 15.0,
-                "TLD": 10.0,
-                "BD": 12.0,
-                "Betti0Error": 7.0
+                "DSC": 13.0,
+                "clDice": 16.0,
+                "TLD": 11.0,
+                "BD": 13.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 11.2,
-              "rank": 13.0
+              "mean_rank": 12.1,
+              "rank": 14.0
             },
             {
               "team_display_name": "amilab",
@@ -1101,15 +1123,15 @@
               "submission_timestamp": "2026-09-22T14:02:30+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 16.0,
-                "clDice": 20.0,
-                "TLD": 7.0,
-                "BD": 7.0,
-                "Betti0Error": 7.0
+                "DSC": 17.0,
+                "clDice": 21.0,
+                "TLD": 8.0,
+                "BD": 8.0,
+                "Betti0Error": 7.5
               },
               "submission_tag": "miccai26",
-              "mean_rank": 11.4,
-              "rank": 14.0
+              "mean_rank": 12.3,
+              "rank": 15.0
             },
             {
               "team_display_name": "sunflower",
@@ -1124,14 +1146,14 @@
               "origin": "own",
               "metric_ranks": {
                 "DSC": 2.0,
-                "clDice": 10.0,
-                "TLD": 14.0,
-                "BD": 15.0,
-                "Betti0Error": 19.0
+                "clDice": 11.0,
+                "TLD": 15.0,
+                "BD": 16.0,
+                "Betti0Error": 20.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 12.0,
-              "rank": 15.0
+              "mean_rank": 12.8,
+              "rank": 16.0
             },
             {
               "team_display_name": "uairway",
@@ -1145,15 +1167,15 @@
               "submission_timestamp": "2026-09-23T18:22:58+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 4.0,
-                "clDice": 12.0,
-                "TLD": 18.0,
-                "BD": 18.0,
-                "Betti0Error": 16.0
+                "DSC": 5.0,
+                "clDice": 13.0,
+                "TLD": 19.0,
+                "BD": 19.0,
+                "Betti0Error": 17.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 13.6,
-              "rank": 16.0
+              "mean_rank": 14.6,
+              "rank": 17.0
             },
             {
               "team_display_name": "zhaochenming",
@@ -1167,15 +1189,15 @@
               "submission_timestamp": "2026-09-20T18:42:39+00:00",
               "origin": "seeded",
               "metric_ranks": {
-                "DSC": 5.0,
-                "clDice": 13.0,
-                "TLD": 17.0,
-                "BD": 17.0,
-                "Betti0Error": 17.0
+                "DSC": 6.0,
+                "clDice": 14.0,
+                "TLD": 18.0,
+                "BD": 18.0,
+                "Betti0Error": 18.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 13.8,
-              "rank": 17.0
+              "mean_rank": 14.8,
+              "rank": 18.0
             },
             {
               "team_display_name": "austinpowers",
@@ -1189,15 +1211,15 @@
               "submission_timestamp": "2026-09-21T05:28:25+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 10.0,
-                "clDice": 17.0,
-                "TLD": 19.0,
-                "BD": 19.0,
-                "Betti0Error": 18.0
+                "DSC": 11.0,
+                "clDice": 18.0,
+                "TLD": 20.0,
+                "BD": 20.0,
+                "Betti0Error": 19.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 16.6,
-              "rank": 18.5
+              "mean_rank": 17.6,
+              "rank": 19.5
             },
             {
               "team_display_name": "sanmedai",
@@ -1211,15 +1233,15 @@
               "submission_timestamp": "2026-09-18T13:18:46+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 19.0,
-                "clDice": 18.0,
-                "TLD": 15.0,
-                "BD": 16.0,
-                "Betti0Error": 15.0
+                "DSC": 20.0,
+                "clDice": 19.0,
+                "TLD": 16.0,
+                "BD": 17.0,
+                "Betti0Error": 16.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 16.6,
-              "rank": 18.5
+              "mean_rank": 17.6,
+              "rank": 19.5
             },
             {
               "team_display_name": "cemrg",
@@ -1233,15 +1255,15 @@
               "submission_timestamp": "2026-09-22T20:14:59+00:00",
               "origin": "own",
               "metric_ranks": {
-                "DSC": 13.0,
-                "clDice": 19.0,
-                "TLD": 20.0,
-                "BD": 20.0,
-                "Betti0Error": 20.0
+                "DSC": 14.0,
+                "clDice": 20.0,
+                "TLD": 21.0,
+                "BD": 21.0,
+                "Betti0Error": 21.0
               },
               "submission_tag": "miccai26",
-              "mean_rank": 18.4,
-              "rank": 20.0
+              "mean_rank": 19.4,
+              "rank": 21.0
             }
           ]
         },
