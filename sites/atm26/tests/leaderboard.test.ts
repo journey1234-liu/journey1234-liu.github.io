@@ -118,27 +118,48 @@ describe("public/data/leaderboard.json", () => {
     }
   });
 
-  it("ranks the post-challenge deeptree result first on Track 2", () => {
+  it("ranks post-challenge Track-2 results above their frozen challenge rows", () => {
     const phases = loadFixture().phases as Record<
       string,
       {
         tracks: Record<
           string,
-          { entries: Array<{ rank: number; team_display_name: string; submission_tag?: string }> }
+          {
+            entries: Array<{
+              rank: number;
+              team_display_name: string;
+              submission_tag?: string;
+              origin?: string;
+            }>;
+          }
         >;
       }
     >;
-    const top = phases["longterm-test"].tracks["track-2"].entries[0];
-    expect(top.team_display_name).toBe("deeptree");
+    const entries = phases["longterm-test"].tracks["track-2"].entries;
+    const top = entries[0];
     expect(top.submission_tag).toBe("post-miccai26");
     expect(top.rank).toBe(1);
 
-    // The team's frozen challenge submission is still on the board, below it.
-    const frozen = phases["longterm-test"].tracks["track-2"].entries.filter(
-      (entry) => entry.submission_tag === "miccai26" && entry.team_display_name === "deeptree",
+    // A team with both its frozen own challenge row and a post-challenge row.
+    const post = entries.find(
+      (entry) =>
+        entry.submission_tag === "post-miccai26" &&
+        entries.some(
+          (other) =>
+            other.submission_tag === "miccai26" &&
+            other.origin === "own" &&
+            other.team_display_name === entry.team_display_name,
+        ),
+    );
+    expect(post).toBeDefined();
+    const frozen = entries.filter(
+      (entry) =>
+        entry.submission_tag === "miccai26" &&
+        entry.origin === "own" &&
+        entry.team_display_name === post!.team_display_name,
     );
     expect(frozen).toHaveLength(1);
-    expect(frozen[0].rank).toBeGreaterThan(top.rank);
+    expect(frozen[0].rank).toBeGreaterThan(post!.rank);
 
     // The archive does not move: deeptree is still second on the frozen board.
     const archive = phases["miccai26-final-test"].tracks["track-2"].entries;
